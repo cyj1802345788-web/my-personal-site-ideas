@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>数量公式自测</title>
+  <style>
+    :root {
+      font-family: Inter, "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+      color: #1f2937;
+      background: #f5f7fa;
+      font-synthesis: none;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-width: 1100px;
+      min-height: 100vh;
+      margin: 0;
+      background: #f5f7fa;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .page {
+      width: min(1180px, calc(100% - 48px));
+      margin: 32px auto 56px;
+    }
+
+    .page-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 26px;
+    }
+
+    .calendar-back-link {
+      display: inline-flex;
+      margin-bottom: 11px;
+      color: #7c3aed;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .calendar-back-link:hover { text-decoration: underline; }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: #8b5cf6;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: .08em;
+    }
+
+    h1 {
+      margin: 0;
+      color: #111827;
+      font-size: 30px;
+    }
+
+    .subtitle {
+      margin: 9px 0 0;
+      color: #6b7280;
+      line-height: 1.7;
+    }
+
+    .toolbar { display: flex; gap: 8px; }
+
+    .button {
+      min-height: 40px;
+      padding: 0 14px;
+      border: 1px solid #8b5cf6;
+      border-radius: 8px;
+      background: #8b5cf6;
+      color: #fff;
+      font-weight: 650;
+      transition: border-color .16s ease, background .16s ease, transform .16s ease;
+    }
+
+    .button:hover {
+      border-color: #7c3aed;
+      background: #7c3aed;
+      transform: translateY(-1px);
+    }
+
+    .button.secondary {
+      border-color: #e5e7eb;
+      background: #fff;
+      color: #374151;
+    }
+
+    .button.secondary:hover {
+      border-color: #c4b5fd;
+      background: #f5f3ff;
+    }
+
+    .major-section {
+      padding: 24px;
+      border: 1px solid #e5e7eb;
+      border-radius: 16px;
+      background: #fff;
+      box-shadow: 0 8px 24px rgba(31, 41, 55, .04);
+    }
+
+    .major-heading {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid #eef0f3;
+    }
+
+    .major-number {
+      display: inline-flex;
+      width: 32px;
+      height: 32px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 9px;
+      background: #f5f3ff;
+      color: #8b5cf6;
+      font-weight: 800;
+    }
+
+    .major-heading h2 {
+      margin: 0;
+      font-size: 21px;
+    }
+
+    .module { padding-top: 23px; }
+
+    .module-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .module-header h3 {
+      margin: 0;
+      font-size: 17px;
+    }
+
+    .module-header p {
+      margin: 0;
+      color: #9ca3af;
+      font-size: 13px;
+    }
+
+    .formula-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .formula-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) 102px;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .quiz-card {
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      gap: 10px;
+      min-height: 164px;
+      padding: 14px;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      background: #fafbfc;
+    }
+
+    .question-body { min-width: 0; }
+
+    .question-tag {
+      display: inline-flex;
+      margin-bottom: 10px;
+      padding: 3px 7px;
+      border-radius: 5px;
+      background: #f5f3ff;
+      color: #7c3aed;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .question-prompt {
+      color: #111827;
+      font-size: 17px;
+      font-weight: 750;
+      line-height: 1.55;
+    }
+
+    .answer-box {
+      min-height: 30px;
+      padding: 2px 4px 5px;
+      border-bottom: 2px solid #cbd5e1;
+      color: transparent;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.55;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scrollbar-width: thin;
+    }
+
+    .answer-box.revealed {
+      border-bottom-color: #a78bfa;
+      color: #5b21b6;
+    }
+
+    .formula-answer {
+      display: inline-flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 2px;
+      min-width: max-content;
+      white-space: nowrap;
+      font-size: 13px;
+      letter-spacing: -.02em;
+    }
+
+    .fraction {
+      display: inline-grid;
+      grid-template-rows: auto auto;
+      min-width: 2.25em;
+      margin: 0 3px;
+      align-items: center;
+      justify-items: center;
+      color: inherit;
+      line-height: 1.05;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    .fraction-numerator {
+      width: 100%;
+      padding: 0 2px 2px;
+      border-bottom: 1.5px solid currentColor;
+      white-space: nowrap;
+    }
+
+    .fraction-denominator {
+      padding: 2px 2px 0;
+      white-space: nowrap;
+    }
+
+    .answer-toggle,
+    .row-answer-toggle {
+      min-height: 34px;
+      padding: 0 8px;
+      border: 1px solid #ddd6fe;
+      border-radius: 8px;
+      background: #f5f3ff;
+      color: #7c3aed;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .answer-toggle:hover,
+    .row-answer-toggle:hover {
+      border-color: #8b5cf6;
+      background: #ede9fe;
+    }
+
+    .row-answer-toggle {
+      grid-column: 4;
+      min-height: 164px;
+      padding: 8px;
+      background: #e5e7eb;
+      border: 0;
+      color: #1f2937;
+      line-height: 1.35;
+    }
+
+    .row-answer-toggle:hover { background: #d8dce2; }
+    }
+
+    @media (max-width: 760px) {
+      body { min-width: 0; }
+      .page { width: min(100% - 28px, 680px); margin-top: 20px; }
+      .page-header { align-items: flex-start; flex-direction: column; }
+      .formula-row { grid-template-columns: 1fr; }
+      .row-answer-toggle { grid-column: auto; min-height: 42px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="page-header">
+      <div>
+        <a class="calendar-back-link" id="calendarBackLink" href="../公考背诵日历.html#/">返回背诵日历</a>
+        <p class="eyebrow">数量关系</p>
+        <h1>数量公式自测</h1>
+        <p class="subtitle">每次随机打乱知识点。页面只提供文字提示，请自行写出对应公式。</p>
+      </div>
+      <div class="toolbar" aria-label="页面控制">
+        <button class="button" id="randomizeButton" type="button">重新随机</button>
+        <button class="button secondary" id="toggleAllAnswersButton" type="button">显示全部答案</button>
+      </div>
+    </header>
+
+    <section class="major-section" aria-labelledby="formulaHeading">
+      <div class="major-heading">
+        <span class="major-number">1</span>
+        <h2 id="formulaHeading">公式回忆</h2>
+      </div>
+
+      <section class="module">
+        <div class="module-header">
+          <h3>随机题目</h3>
+          <p id="questionCount"></p>
+        </div>
+        <div class="formula-list" id="formulaGrid"></div>
+      </section>
+    </section>
+  </main>
+
+  <script>
+    const formulaQuestions = [
+      { prompt: "速度公式换算", answerParts: [{ text: "1 m/s = 3.6 km/h" }] },
+      { prompt: "平均速度", answerParts: [{ text: "V =" }, { numerator: "V初 + V末", denominator: "2" }] },
+      { prompt: "等距平均速度", answerParts: [{ text: "V =" }, { numerator: "2V₁V₂", denominator: "V₁ + V₂" }] },
+      { prompt: "相遇问题", answerParts: [{ text: "S = （V₁ + V₂）× ΔT" }] },
+      { prompt: "追击", answerParts: [{ text: "ΔS = ΔV × T" }] },
+      { prompt: "两端出发，多次相遇", answerParts: [{ text: "一次：S；两次：3S；三次：5S" }] },
+      { prompt: "流水问题", answerParts: [{ text: "V顺（逆） = V船 ± V水" }] },
+      { prompt: "利润率", answerParts: [{ text: "利润率 =" }, { numerator: "利润", denominator: "成本" }] },
+      { prompt: "正三角形面积", answerParts: [{ text: "S正三角 =" }, { numerator: "√3", denominator: "4" }, { text: "a²" }] },
+      { prompt: "常见勾股数", answerParts: [{ text: "3、4、5；5、12、13；7、24、25；8、15、17" }] },
+      { prompt: "三集合容斥", answerParts: [{ text: "A+B+C−满足其中两项−2（A∩B∩C）=总数−都不满足" }] },
+      { prompt: "多个整年求星期", answerParts: [{ text: "（所求年−已给年+闰年数）+已给星期" }] },
+      { prompt: "年内求星期", answerParts: [{ text: "月份差×30+修正数+（所求日−已给日）" }] }
+    ];
+
+    const formulaGrid = document.getElementById("formulaGrid");
+    const questionCount = document.getElementById("questionCount");
+    const calendarBackLink = document.getElementById("calendarBackLink");
+    const toggleAllAnswersButton = document.getElementById("toggleAllAnswersButton");
+    const returnTarget = new URLSearchParams(window.location.search).get("returnTo");
+
+    if (returnTarget && returnTarget.startsWith("../公考背诵日历.html#/")) {
+      calendarBackLink.href = returnTarget;
+    }
+
+    function shuffle(items) {
+      const result = [...items];
+      for (let index = result.length - 1; index > 0; index -= 1) {
+        const target = Math.floor(Math.random() * (index + 1));
+        [result[index], result[target]] = [result[target], result[index]];
+      }
+      return result;
+    }
+
+    function chunk(items, size) {
+      const rows = [];
+      for (let index = 0; index < items.length; index += size) {
+        rows.push(items.slice(index, index + size));
+      }
+      return rows;
+    }
+
+    function setCardAnswer(card, visible) {
+      const answer = card.querySelector("[data-answer-content]");
+      const answerBox = card.querySelector(".answer-box");
+      const button = card.querySelector("[data-answer-toggle]");
+      answer.toggleAttribute("hidden", !visible);
+      answerBox.classList.toggle("revealed", visible);
+      button.textContent = visible ? "隐藏答案" : "显示答案";
+      updateRowButton(card.closest(".formula-row"));
+      updateAllAnswersButton();
+    }
+
+    function updateRowButton(row) {
+      const cards = [...row.querySelectorAll("[data-question-card]")];
+      const allVisible = cards.every((card) => !card.querySelector("[data-answer-content]").hasAttribute("hidden"));
+      row.querySelector("[data-row-answer-toggle]").textContent = allVisible ? "隐藏全部答案" : "显示全部答案";
+    }
+
+    function updateAllAnswersButton() {
+      const cards = [...formulaGrid.querySelectorAll("[data-question-card]")];
+      const allVisible = cards.length > 0 && cards.every((card) => !card.querySelector("[data-answer-content]").hasAttribute("hidden"));
+      toggleAllAnswersButton.textContent = allVisible ? "隐藏全部答案" : "显示全部答案";
+    }
+
+    function appendAnswerPart(container, part) {
+      if (part.text) {
+        const text = document.createElement("span");
+        text.textContent = part.text;
+        container.appendChild(text);
+        return;
+      }
+
+      const fraction = document.createElement("span");
+      fraction.className = "fraction";
+      const numerator = document.createElement("span");
+      numerator.className = "fraction-numerator";
+      numerator.textContent = part.numerator;
+      const denominator = document.createElement("span");
+      denominator.className = "fraction-denominator";
+      denominator.textContent = part.denominator;
+      fraction.append(numerator, denominator);
+      container.appendChild(fraction);
+    }
+
+    function createQuestionCard(question) {
+      const card = document.createElement("article");
+      card.className = "quiz-card";
+      card.dataset.questionCard = "";
+
+      const body = document.createElement("div");
+      body.className = "question-body";
+
+      const tag = document.createElement("span");
+      tag.className = "question-tag";
+      tag.textContent = "公式自测";
+
+      const promptElement = document.createElement("div");
+      promptElement.className = "question-prompt";
+      promptElement.textContent = question.prompt;
+
+      const answerBox = document.createElement("div");
+      answerBox.className = "answer-box";
+      const answer = document.createElement("span");
+      answer.className = "formula-answer";
+      answer.dataset.answerContent = "";
+      answer.hidden = true;
+      question.answerParts.forEach((part) => appendAnswerPart(answer, part));
+      answerBox.appendChild(answer);
+
+      const toggleButton = document.createElement("button");
+      toggleButton.className = "answer-toggle";
+      toggleButton.type = "button";
+      toggleButton.dataset.answerToggle = "";
+      toggleButton.textContent = "显示答案";
+      toggleButton.addEventListener("click", () => {
+        setCardAnswer(card, answer.hasAttribute("hidden"));
+      });
+
+      body.append(tag, promptElement, answerBox);
+      card.append(body, toggleButton);
+      return card;
+    }
+
+    function renderQuestions() {
+      formulaGrid.replaceChildren();
+      chunk(shuffle(formulaQuestions), 3).forEach((questions) => {
+        const row = document.createElement("div");
+        row.className = "formula-row";
+
+        questions.forEach((question) => {
+          row.appendChild(createQuestionCard(question));
+        });
+
+        const rowButton = document.createElement("button");
+        rowButton.className = "row-answer-toggle";
+        rowButton.type = "button";
+        rowButton.dataset.rowAnswerToggle = "";
+        rowButton.textContent = "显示全部答案";
+        rowButton.addEventListener("click", () => {
+          const cards = [...row.querySelectorAll("[data-question-card]")];
+          const allVisible = cards.every((card) => !card.querySelector("[data-answer-content]").hasAttribute("hidden"));
+          cards.forEach((card) => setCardAnswer(card, !allVisible));
+        });
+
+        row.appendChild(rowButton);
+        formulaGrid.appendChild(row);
+      });
+      questionCount.textContent = `共 ${formulaQuestions.length} 题，每次顺序不同`;
+      updateAllAnswersButton();
+    }
+
+    document.getElementById("randomizeButton").addEventListener("click", renderQuestions);
+    toggleAllAnswersButton.addEventListener("click", () => {
+      const cards = [...formulaGrid.querySelectorAll("[data-question-card]")];
+      const allVisible = cards.length > 0 && cards.every((card) => !card.querySelector("[data-answer-content]").hasAttribute("hidden"));
+      cards.forEach((card) => setCardAnswer(card, !allVisible));
+    });
+    renderQuestions();
+  </script>
+</body>
+</html>

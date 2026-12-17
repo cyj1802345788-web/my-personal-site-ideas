@@ -1,0 +1,984 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>逻辑推理训练</title>
+  <style>
+    :root {
+      font-family: Inter, "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+      color: #1f2937;
+      background: #f5f7fa;
+      font-synthesis: none;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    body {
+      min-width: 1100px;
+      min-height: 100vh;
+      margin: 0;
+      background: #f5f7fa;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .page {
+      width: min(1180px, calc(100% - 48px));
+      margin: 32px auto 56px;
+    }
+
+    .page-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 26px;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: #8b5cf6;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: .08em;
+    }
+
+    .calendar-back-link {
+      display: inline-flex;
+      margin-bottom: 11px;
+      color: #7c3aed;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .calendar-back-link:hover {
+      text-decoration: underline;
+    }
+
+    h1 {
+      margin: 0;
+      color: #111827;
+      font-size: 30px;
+    }
+
+    .subtitle {
+      margin: 9px 0 0;
+      color: #6b7280;
+      line-height: 1.7;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 8px;
+    }
+
+    .button {
+      min-height: 40px;
+      padding: 0 14px;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      background: #fff;
+      color: #374151;
+      font-weight: 650;
+      transition: border-color .16s ease, background .16s ease, transform .16s ease;
+    }
+
+    .button:hover {
+      border-color: #c4b5fd;
+      background: #f5f3ff;
+      transform: translateY(-1px);
+    }
+
+    .button.primary {
+      border-color: #8b5cf6;
+      background: #8b5cf6;
+      color: #fff;
+    }
+
+    .major-section {
+      margin-top: 18px;
+      padding: 24px;
+      border: 1px solid #e5e7eb;
+      border-radius: 16px;
+      background: #fff;
+      box-shadow: 0 8px 24px rgba(31, 41, 55, .04);
+    }
+
+    .major-heading {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid #eef0f3;
+    }
+
+    .major-number {
+      display: inline-flex;
+      width: 32px;
+      height: 32px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 9px;
+      background: #f5f3ff;
+      color: #8b5cf6;
+      font-weight: 800;
+    }
+
+    .major-heading h2 {
+      margin: 0;
+      font-size: 21px;
+    }
+
+    .module {
+      padding-top: 23px;
+    }
+
+    .module + .module {
+      margin-top: 26px;
+      border-top: 1px solid #eef0f3;
+    }
+
+    .module-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .module-header h3 {
+      margin: 0;
+      font-size: 17px;
+    }
+
+    .module-header p {
+      margin: 0;
+      color: #9ca3af;
+      font-size: 13px;
+    }
+
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .equivalent-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .equivalent-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr)) 92px;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .equivalent-card {
+      display: grid;
+      grid-template-rows: minmax(42px, auto) 20px 34px;
+      gap: 7px;
+      min-width: 0;
+      min-height: 124px;
+      padding: 11px;
+      border: 1px solid #e2e8f0;
+      border-radius: 9px;
+      background: #fff;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, .045);
+    }
+
+    .equivalent-question {
+      display: flex;
+      align-items: center;
+      min-width: 0;
+      color: #0f172a;
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .equivalent-answer-line {
+      display: flex;
+      min-width: 0;
+      align-items: flex-end;
+      gap: 6px;
+    }
+
+    .equivalent-answer-space {
+      display: inline-flex;
+      min-width: 52px;
+      min-height: 24px;
+      flex: 1;
+      align-items: center;
+      justify-content: center;
+      padding: 0 3px 3px;
+      border-bottom: 2px solid #94a3b8;
+      color: #6d28d9;
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .equivalent-hint {
+      flex: none;
+      color: #94a3b8;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .equivalent-card-button {
+      width: 100%;
+      min-height: 34px;
+      padding: 0 6px;
+      border: 0;
+      border-radius: 7px;
+      background: #e5e7eb;
+      color: #1f2937;
+      font-size: 13px;
+      font-weight: 750;
+    }
+
+    .equivalent-card-button:hover,
+    .equivalent-row-button:hover {
+      background: #d8dce2;
+    }
+
+    .equivalent-row-button {
+      grid-column: 5;
+      min-height: 124px;
+      padding: 8px;
+      border: 0;
+      border-radius: 9px;
+      background: #e5e7eb;
+      color: #1f2937;
+      font-size: 13px;
+      font-weight: 750;
+      line-height: 1.35;
+    }
+
+    .quiz-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 104px;
+      gap: 14px;
+      align-items: center;
+      min-height: 126px;
+      padding: 16px;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      background: #fafbfc;
+    }
+
+    .quiz-card.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .question-body {
+      min-width: 0;
+    }
+
+    .question-tag {
+      display: inline-flex;
+      margin-bottom: 10px;
+      padding: 3px 7px;
+      border-radius: 5px;
+      background: #f5f3ff;
+      color: #7c3aed;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .question-prompt {
+      color: #111827;
+      font-size: 18px;
+      font-weight: 750;
+      line-height: 1.55;
+    }
+
+    .answer-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin-top: 13px;
+      color: #6b7280;
+      font-size: 14px;
+    }
+
+    .answer-label {
+      flex: none;
+      padding-top: 3px;
+    }
+
+    .answer-box {
+      min-width: 190px;
+      min-height: 28px;
+      flex: 1;
+      padding: 2px 4px 5px;
+      border-bottom: 2px solid #cbd5e1;
+      color: transparent;
+      line-height: 1.55;
+    }
+
+    .answer-box.revealed {
+      border-bottom-color: #a78bfa;
+      color: #5b21b6;
+      font-weight: 700;
+    }
+
+    .answer-toggle {
+      min-height: 38px;
+      padding: 0 10px;
+      border: 1px solid #ddd6fe;
+      border-radius: 8px;
+      background: #f5f3ff;
+      color: #7c3aed;
+      font-weight: 700;
+    }
+
+    .answer-toggle:hover {
+      border-color: #8b5cf6;
+      background: #ede9fe;
+    }
+
+    .triangle-card {
+      min-height: 310px;
+    }
+
+    .triangle-wrap {
+      position: relative;
+      width: 430px;
+      height: 220px;
+      margin: 4px auto 0;
+    }
+
+    .triangle-arrows {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .triangle-node {
+      position: absolute;
+      z-index: 1;
+      display: flex;
+      width: 96px;
+      height: 48px;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #8b5cf6;
+      border-radius: 10px;
+      background: #fff;
+      color: #5b21b6;
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .node-all {
+      top: 8px;
+      left: 167px;
+    }
+
+    .node-some {
+      bottom: 8px;
+      left: 18px;
+    }
+
+    .node-example {
+      right: 18px;
+      bottom: 8px;
+    }
+
+    .logic-note {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-left: 3px solid #a78bfa;
+      background: #faf5ff;
+      color: #6b7280;
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    .module-controls,
+    .truth-table-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .truth-table-wrap {
+      width: min(680px, 100%);
+      margin: 0 auto;
+      overflow: hidden;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      background: #fafbfc;
+    }
+
+    .truth-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    .truth-table th,
+    .truth-table td {
+      height: 43px;
+      padding: 6px 12px;
+      border-bottom: 1px solid #e5e7eb;
+      color: #111827;
+      font-size: 15px;
+      text-align: center;
+    }
+
+    .truth-table th {
+      height: 39px;
+      background: #f5f3ff;
+      color: #6d28d9;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .truth-table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .truth-answer-box {
+      display: inline-block;
+      width: 90px;
+      min-width: 90px;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="page-header">
+      <div>
+        <a class="calendar-back-link" id="calendarBackLink" href="../公考背诵日历.html#/">返回背诵日历</a>
+        <p class="eyebrow">逻辑判断</p>
+        <h1>逻辑推理自测</h1>
+        <p class="subtitle">页面默认隐藏所有答案。先根据空白作答，再单独查看对应答案。</p>
+      </div>
+      <div class="toolbar" aria-label="页面控制">
+        <button class="button primary" id="randomizeButton" type="button">重新随机</button>
+        <button class="button" id="showAllButton" type="button">显示全部答案</button>
+        <button class="button" id="hideAllButton" type="button">隐藏全部答案</button>
+      </div>
+    </header>
+
+    <section class="major-section" aria-labelledby="inferenceHeading">
+      <div class="major-heading">
+        <span class="major-number">1</span>
+        <h2 id="inferenceHeading">推出与范畴推理</h2>
+      </div>
+
+      <section class="module">
+        <div class="module-header">
+          <h3>等价推出</h3>
+          <div class="module-controls">
+            <p>根据自然语言表述，回忆对应的符号形式</p>
+            <button class="answer-toggle" id="equivalentAnswersButton" type="button">显示全部答案</button>
+          </div>
+        </div>
+        <div class="equivalent-list" id="equivalentGrid"></div>
+      </section>
+
+      <section class="module">
+        <div class="module-header">
+          <h3>两难推理</h3>
+          <div class="module-controls">
+            <p>两个判断条件的位置会随机交换</p>
+            <button class="answer-toggle" id="dilemmaAnswersButton" type="button">显示全部答案</button>
+          </div>
+        </div>
+        <div class="quiz-grid" id="dilemmaGrid"></div>
+      </section>
+
+      <section class="module">
+        <div class="module-header">
+          <h3>范畴推理</h3>
+          <p>先判断三个概念之间的推出方向</p>
+        </div>
+        <article class="quiz-card full-width triangle-card" data-question-card>
+          <div class="question-body">
+            <span class="question-tag">关系图</span>
+            <div class="question-prompt">请补全“所有、有些、特例”之间能够推出的方向</div>
+            <div class="triangle-wrap" aria-label="范畴推理三角形">
+              <svg class="triangle-arrows" viewBox="0 0 430 220" aria-hidden="true">
+                <defs>
+                  <marker id="arrowHead" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                    <path d="M0,0 L8,4 L0,8 Z" fill="#8b5cf6"></path>
+                  </marker>
+                </defs>
+                <g data-answer-content hidden>
+                  <path d="M188 58 C158 92, 112 126, 75 164" fill="none" stroke="#8b5cf6" stroke-width="3" marker-end="url(#arrowHead)"></path>
+                  <path d="M242 58 C274 92, 320 126, 357 164" fill="none" stroke="#8b5cf6" stroke-width="3" marker-end="url(#arrowHead)"></path>
+                  <path d="M314 188 L124 188" fill="none" stroke="#8b5cf6" stroke-width="3" marker-end="url(#arrowHead)"></path>
+                </g>
+              </svg>
+              <div class="triangle-node node-all">所有</div>
+              <div class="triangle-node node-some">有些</div>
+              <div class="triangle-node node-example">特例</div>
+            </div>
+          </div>
+          <button class="answer-toggle" type="button" data-answer-toggle>显示答案</button>
+        </article>
+      </section>
+    </section>
+
+    <section class="major-section" aria-labelledby="analysisHeading">
+      <div class="major-heading">
+        <span class="major-number">2</span>
+        <h2 id="analysisHeading">矛盾与真假判断</h2>
+      </div>
+
+      <section class="module">
+        <div class="module-header">
+          <h3>三类矛盾</h3>
+          <div class="module-controls">
+            <p>给出矛盾关系的一侧，回忆另一侧</p>
+            <button class="answer-toggle" id="contradictionAnswersButton" type="button">显示全部答案</button>
+          </div>
+        </div>
+        <div class="quiz-grid" id="contradictionGrid"></div>
+        <div class="logic-note">量词和模态关系采用完整命题呈现，避免“所有不”“可能不”脱离主项和谓项后产生歧义。</div>
+      </section>
+
+      <section class="module">
+        <div class="module-header">
+          <h3>真假命题判断</h3>
+          <div class="truth-table-controls">
+            <p>四种 p、q 组合每次都会随机排序</p>
+            <button class="answer-toggle" id="truthAnswersButton" type="button">显示全部答案</button>
+          </div>
+        </div>
+        <div class="truth-table-wrap">
+          <table class="truth-table">
+            <thead>
+              <tr>
+                <th scope="col">p</th>
+                <th scope="col">q</th>
+                <th scope="col">p→q</th>
+              </tr>
+            </thead>
+            <tbody id="truthTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script>
+    const equivalentRules = [
+      {
+        formula: "A→B",
+        expressions: [
+          "如果A那么B", "若A则B", "只要A就B", "A则B", "所有A都是B",
+          "B是A的前提/关键/基础", "A离不开B", "B必不可少", "只要A，必须B"
+        ]
+      },
+      { formula: "B→A", expressions: ["只有A才B", "必须A才B", "不A不B"] },
+      { formula: "¬A→B", expressions: ["除非A否则B", "必须A否则B", "A否则B", "或A或B"] },
+      { formula: "A且B", expressions: ["A并且B", "A和B", "A同时B", "A也B", "A还B", "A，B"] },
+      { formula: "A或B", expressions: ["A或B", "A、B至少一个"] },
+      { formula: "¬A或¬B", expressions: ["A、B至多一个", "非（A且B）", "A、B并非都"] },
+      { formula: "¬A且¬B", expressions: ["非（A或B）"] }
+    ];
+
+    const dilemmaRules = [
+      { premises: ["A→B", "¬A→B"], answer: "B成立" },
+      { premises: ["A→B", "A→¬B"], answer: "¬A成立（A不成立）" }
+    ];
+
+    const firstTwoContradictionPairs = [
+      { type: "第一类", sides: ["A→B", "A且¬B"] },
+      { type: "第二类", sides: ["A且B", "¬A或¬B"] },
+      { type: "第二类", sides: ["A或B", "¬A且¬B"] }
+    ];
+
+    const thirdContradictionPairs = [
+      ["所有A都是B", "有些A不是B"],
+      ["所有A都不是B", "有些A是B"],
+      ["必然P", "可能非P"],
+      ["必然非P", "可能P"]
+    ];
+
+    const truthCases = [
+      { p: "√", q: "√", answer: "√" },
+      { p: "√", q: "×", answer: "×" },
+      { p: "×", q: "√", answer: "√" },
+      { p: "×", q: "×", answer: "√" }
+    ];
+
+    const equivalentGrid = document.getElementById("equivalentGrid");
+    const dilemmaGrid = document.getElementById("dilemmaGrid");
+    const contradictionGrid = document.getElementById("contradictionGrid");
+    const truthTableBody = document.getElementById("truthTableBody");
+    const equivalentAnswersButton = document.getElementById("equivalentAnswersButton");
+    const dilemmaAnswersButton = document.getElementById("dilemmaAnswersButton");
+    const contradictionAnswersButton = document.getElementById("contradictionAnswersButton");
+    const truthAnswersButton = document.getElementById("truthAnswersButton");
+    const calendarBackLink = document.getElementById("calendarBackLink");
+
+    const returnTarget = new URLSearchParams(window.location.search).get("returnTo");
+    if (returnTarget && returnTarget.startsWith("../公考背诵日历.html#/")) {
+      calendarBackLink.href = returnTarget;
+    }
+
+    function shuffle(items) {
+      const result = [...items];
+      for (let index = result.length - 1; index > 0; index -= 1) {
+        const target = Math.floor(Math.random() * (index + 1));
+        [result[index], result[target]] = [result[target], result[index]];
+      }
+      return result;
+    }
+
+    function sample(items, count) {
+      return shuffle(items).slice(0, Math.min(count, items.length));
+    }
+
+    function chunk(items, size) {
+      const rows = [];
+      for (let index = 0; index < items.length; index += size) {
+        rows.push(items.slice(index, index + size));
+      }
+      return rows;
+    }
+
+    function selectEquivalentExpressions(expressions) {
+      if (expressions.length < 3) {
+        return shuffle(expressions);
+      }
+
+      if (expressions.length === 3) {
+        return shuffle([expressions[0], expressions[1 + Math.floor(Math.random() * 2)]]);
+      }
+
+      const middle = Math.ceil(expressions.length / 2);
+      const firstHalf = expressions.slice(0, middle);
+      const secondHalf = expressions.slice(middle);
+      return shuffle([
+        expressions[0],
+        ...sample(firstHalf.slice(1), 1),
+        ...sample(secondHalf, 2)
+      ]);
+    }
+
+    function setCardAnswer(card, visible) {
+      card.querySelectorAll("[data-answer-content]").forEach((element) => {
+        element.toggleAttribute("hidden", !visible);
+      });
+      card.querySelectorAll(".answer-box").forEach((element) => {
+        element.classList.toggle("revealed", visible);
+      });
+      const button = card.querySelector("[data-answer-toggle]");
+      if (button) {
+        button.textContent = visible ? "隐藏答案" : "显示答案";
+      }
+      const equivalentRow = card.closest(".equivalent-row");
+      if (equivalentRow) {
+        updateEquivalentRowButton(equivalentRow);
+      }
+      if (card.closest("#truthTableBody")) {
+        updateTruthAnswersButton();
+      }
+      updateModuleAnswerButtons(card);
+    }
+
+    function updateModuleAnswerButton(container, button) {
+      const cards = [...container.querySelectorAll("[data-question-card]")];
+      const allVisible = cards.length > 0 && cards.every((card) => {
+        return !card.querySelector("[data-answer-content]").hasAttribute("hidden");
+      });
+      button.textContent = allVisible ? "隐藏全部答案" : "显示全部答案";
+    }
+
+    function updateModuleAnswerButtons(card) {
+      if (equivalentGrid.contains(card)) {
+        updateModuleAnswerButton(equivalentGrid, equivalentAnswersButton);
+      }
+      if (dilemmaGrid.contains(card)) {
+        updateModuleAnswerButton(dilemmaGrid, dilemmaAnswersButton);
+      }
+      if (contradictionGrid.contains(card)) {
+        updateModuleAnswerButton(contradictionGrid, contradictionAnswersButton);
+      }
+    }
+
+    function toggleModuleAnswers(container, button) {
+      const cards = [...container.querySelectorAll("[data-question-card]")];
+      const allVisible = cards.length > 0 && cards.every((card) => {
+        return !card.querySelector("[data-answer-content]").hasAttribute("hidden");
+      });
+      cards.forEach((card) => setCardAnswer(card, !allVisible));
+      updateModuleAnswerButton(container, button);
+    }
+
+    function updateEquivalentRowButton(row) {
+      const cards = [...row.querySelectorAll("[data-question-card]")];
+      const allVisible = cards.length > 0 && cards.every((card) => {
+        return !card.querySelector("[data-answer-content]").hasAttribute("hidden");
+      });
+      const rowButton = row.querySelector("[data-row-answer-toggle]");
+      if (rowButton) {
+        rowButton.textContent = allVisible ? "隐藏全部" : "查看全部";
+      }
+    }
+
+    function updateTruthAnswersButton() {
+      const rows = [...truthTableBody.querySelectorAll("[data-question-card]")];
+      const allVisible = rows.length > 0 && rows.every((row) => {
+        return !row.querySelector("[data-answer-content]").hasAttribute("hidden");
+      });
+      truthAnswersButton.textContent = allVisible ? "隐藏全部答案" : "显示全部答案";
+    }
+
+    function createEquivalentCard(question) {
+      const card = document.createElement("article");
+      card.className = "equivalent-card";
+      card.dataset.questionCard = "";
+
+      const questionLine = document.createElement("div");
+      questionLine.className = "equivalent-question";
+
+      const expression = document.createElement("span");
+      expression.textContent = `${question.prompt} =`;
+
+      const answerSpace = document.createElement("span");
+      answerSpace.className = "equivalent-answer-space";
+      const answerText = document.createElement("span");
+      answerText.dataset.answerContent = "";
+      answerText.textContent = question.answer;
+      answerText.hidden = true;
+      answerSpace.appendChild(answerText);
+      questionLine.append(expression, answerSpace);
+
+      const hint = document.createElement("div");
+      hint.className = "equivalent-hint";
+      hint.textContent = "点下方查看答案";
+
+      const toggleButton = document.createElement("button");
+      toggleButton.className = "equivalent-card-button";
+      toggleButton.type = "button";
+      toggleButton.dataset.answerToggle = "";
+      toggleButton.textContent = "显示答案";
+      toggleButton.addEventListener("click", () => {
+        setCardAnswer(card, answerText.hasAttribute("hidden"));
+      });
+
+      card.append(questionLine, hint, toggleButton);
+      return card;
+    }
+
+    function createQuestionCard({ tag, prompt, answer }) {
+      const card = document.createElement("article");
+      card.className = "quiz-card";
+      card.dataset.questionCard = "";
+
+      const body = document.createElement("div");
+      body.className = "question-body";
+
+      const tagElement = document.createElement("span");
+      tagElement.className = "question-tag";
+      tagElement.textContent = tag;
+
+      const promptElement = document.createElement("div");
+      promptElement.className = "question-prompt";
+      promptElement.textContent = prompt;
+
+      const answerRow = document.createElement("div");
+      answerRow.className = "answer-row";
+
+      const answerLabel = document.createElement("span");
+      answerLabel.className = "answer-label";
+      answerLabel.textContent = "答案";
+
+      const answerBox = document.createElement("span");
+      answerBox.className = "answer-box";
+
+      const answerText = document.createElement("span");
+      answerText.dataset.answerContent = "";
+      answerText.textContent = answer;
+      answerText.hidden = true;
+
+      const toggleButton = document.createElement("button");
+      toggleButton.className = "answer-toggle";
+      toggleButton.type = "button";
+      toggleButton.dataset.answerToggle = "";
+      toggleButton.textContent = "显示答案";
+      toggleButton.addEventListener("click", () => {
+        const shouldShow = answerText.hasAttribute("hidden");
+        setCardAnswer(card, shouldShow);
+      });
+
+      answerBox.appendChild(answerText);
+      answerRow.append(answerLabel, answerBox);
+      body.append(tagElement, promptElement, answerRow);
+      card.append(body, toggleButton);
+      return card;
+    }
+
+    function renderEquivalentQuestions() {
+      equivalentGrid.replaceChildren();
+      const questions = equivalentRules.flatMap((rule) => {
+        return selectEquivalentExpressions(rule.expressions).map((expression) => ({
+          tag: "等价推出",
+          prompt: expression,
+          answer: rule.formula
+        }));
+      });
+
+      chunk(shuffle(questions), 4).forEach((rowQuestions) => {
+        const row = document.createElement("div");
+        row.className = "equivalent-row";
+
+        rowQuestions.forEach((question) => {
+          row.appendChild(createEquivalentCard(question));
+        });
+
+        const rowButton = document.createElement("button");
+        rowButton.className = "equivalent-row-button";
+        rowButton.type = "button";
+        rowButton.dataset.rowAnswerToggle = "";
+        rowButton.textContent = "查看全部";
+        rowButton.addEventListener("click", () => {
+          const cards = [...row.querySelectorAll("[data-question-card]")];
+          const allVisible = cards.every((card) => {
+            return !card.querySelector("[data-answer-content]").hasAttribute("hidden");
+          });
+          cards.forEach((card) => setCardAnswer(card, !allVisible));
+          updateEquivalentRowButton(row);
+        });
+
+        row.appendChild(rowButton);
+        equivalentGrid.appendChild(row);
+      });
+    }
+
+    function renderDilemmaQuestions() {
+      dilemmaGrid.replaceChildren();
+      shuffle(dilemmaRules).forEach((rule) => {
+        const premises = shuffle(rule.premises);
+        dilemmaGrid.appendChild(createQuestionCard({
+          tag: "两难推理",
+          prompt: `${premises.join("，")}，则：`,
+          answer: rule.answer
+        }));
+      });
+    }
+
+    function renderContradictionQuestions() {
+      contradictionGrid.replaceChildren();
+
+      const firstTwoQuestions = shuffle(firstTwoContradictionPairs).map((pair) => {
+        const promptIndex = Math.random() < .5 ? 0 : 1;
+        return {
+          tag: pair.type,
+          prompt: `${pair.sides[promptIndex]} 的矛盾命题是：`,
+          answer: pair.sides[1 - promptIndex]
+        };
+      });
+
+      const thirdQuestions = sample(thirdContradictionPairs, 2).map((pair) => {
+        const promptIndex = Math.random() < .5 ? 0 : 1;
+        return {
+          tag: "第三类",
+          prompt: `${pair[promptIndex]} 的矛盾命题是：`,
+          answer: pair[1 - promptIndex]
+        };
+      });
+
+      shuffle([...firstTwoQuestions, ...thirdQuestions]).forEach((question) => {
+        contradictionGrid.appendChild(createQuestionCard(question));
+      });
+    }
+
+    function renderTruthQuestions() {
+      truthTableBody.replaceChildren();
+      shuffle(truthCases).forEach((item) => {
+        const row = document.createElement("tr");
+        row.dataset.questionCard = "";
+
+        const pCell = document.createElement("td");
+        pCell.textContent = item.p;
+
+        const qCell = document.createElement("td");
+        qCell.textContent = item.q;
+
+        const answerCell = document.createElement("td");
+        const answerBox = document.createElement("span");
+        answerBox.className = "answer-box truth-answer-box";
+        const answerText = document.createElement("span");
+        answerText.dataset.answerContent = "";
+        answerText.textContent = item.answer;
+        answerText.hidden = true;
+        answerBox.appendChild(answerText);
+        answerCell.appendChild(answerBox);
+
+        row.append(pCell, qCell, answerCell);
+        truthTableBody.appendChild(row);
+      });
+      updateTruthAnswersButton();
+    }
+
+    function hideAllAnswers() {
+      document.querySelectorAll("[data-question-card]").forEach((card) => {
+        setCardAnswer(card, false);
+      });
+    }
+
+    function showAllAnswers() {
+      document.querySelectorAll("[data-question-card]").forEach((card) => {
+        setCardAnswer(card, true);
+      });
+    }
+
+    function renderAllQuestions() {
+      renderEquivalentQuestions();
+      renderDilemmaQuestions();
+      renderContradictionQuestions();
+      renderTruthQuestions();
+      hideAllAnswers();
+    }
+
+    document.querySelectorAll("[data-answer-toggle]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const card = button.closest("[data-question-card]");
+        const answerContent = card.querySelector("[data-answer-content]");
+        setCardAnswer(card, answerContent.hasAttribute("hidden"));
+      });
+    });
+
+    document.getElementById("randomizeButton").addEventListener("click", renderAllQuestions);
+    document.getElementById("showAllButton").addEventListener("click", showAllAnswers);
+    document.getElementById("hideAllButton").addEventListener("click", hideAllAnswers);
+    equivalentAnswersButton.addEventListener("click", () => toggleModuleAnswers(equivalentGrid, equivalentAnswersButton));
+    dilemmaAnswersButton.addEventListener("click", () => toggleModuleAnswers(dilemmaGrid, dilemmaAnswersButton));
+    contradictionAnswersButton.addEventListener("click", () => toggleModuleAnswers(contradictionGrid, contradictionAnswersButton));
+    truthAnswersButton.addEventListener("click", () => {
+      const rows = [...truthTableBody.querySelectorAll("[data-question-card]")];
+      const allVisible = rows.every((row) => {
+        return !row.querySelector("[data-answer-content]").hasAttribute("hidden");
+      });
+      rows.forEach((row) => setCardAnswer(row, !allVisible));
+      updateTruthAnswersButton();
+    });
+
+    renderAllQuestions();
+  </script>
+</body>
+</html>
