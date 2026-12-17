@@ -1,6 +1,6 @@
 # 公考背诵日历
 
-> 状态：已上线　·　介绍页：[Cyj's World · 想法 · 公考背诵日历](https://cyjnet.top/ideas/gongkao-calendar/)
+> 状态：已上线　·　在线使用：[打开背诵日历](https://cyjnet.top/ideas/gongkao-calendar/app/公考背诵日历.html)　·　介绍页：[Cyj's World · 想法 · 公考背诵日历](https://cyjnet.top/ideas/gongkao-calendar/)
 
 一个可以离线打开的行测背诵日历。日历已经排好每天要背的模块，点一下就进入自测：答案先遮住，自己写完再点开核对，就像写作业一样自己考自己。
 
@@ -10,9 +10,11 @@
 
 ## 一、怎么用
 
-### 1. 下载
+### 1. 在线用或下载
 
-在仓库首页点绿色的 **Code → Download ZIP** 下载整个仓库，解压后找到 `gongkao-calendar` 文件夹。只想用的话，保留下面两样就够了：
+不想下载的话，直接打开 [在线版](https://cyjnet.top/ideas/gongkao-calendar/app/公考背诵日历.html) 就能用，错题记录同样保存在当前浏览器里。
+
+想离线用就下载：在仓库首页点绿色的 **Code → Download ZIP** 下载整个仓库，解压后找到 `gongkao-calendar` 文件夹。只想用的话，保留下面两样就够了：
 
 ```text
 公考背诵日历.html     ← 日历本体
