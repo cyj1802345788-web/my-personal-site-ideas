@@ -115,7 +115,7 @@ gongkao-calendar/
 | 计算技巧的题目 | `src/features/calculation-techniques/data/questions.ts` | 每行一道：`{ percent: '12.5%', answer: '1/8' },` |
 | 计划开始、结束日期 | `src/utils/scheduleUtils.ts` | 改 `PLAN_START`、`PLAN_END`。注意月份从 0 开始数：`createLocalDate(2026, 6, 23)` 表示 2026 年 **7** 月 23 日 |
 | 每天背哪些模块、几天一循环 | `src/utils/scheduleUtils.ts` | 改 `DAILY_SESSIONS`：每个方括号是一天，里面写当天的模块；有几个方括号就是几天一循环 |
-| 模块的名称和颜色 | `src/config/categoryConfig.ts` | `shortName` 是日历上显示的名字，`color`、`paleColor` 是文字色和底色 |
+| 模块的名称和颜色 | `src/config/categoryConfig.ts` | `shortName` 是日历上显示的名字，`miniName` 是手机窄屏上显示的两字简称，`color`、`paleColor` 是文字色和底色 |
 | 页面样式 | `src/styles.css`、`src/features/calculation-techniques/calculationTechniques.css` | 普通 CSS |
 
 `DAILY_SESSIONS` 里能用的模块名：

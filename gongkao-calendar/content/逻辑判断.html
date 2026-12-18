@@ -461,6 +461,44 @@
       min-width: 90px;
       vertical-align: middle;
     }
+    @media (hover: none) {
+      .button:hover {
+        border-color: #e5e7eb;
+        background: #fff;
+        transform: none;
+      }
+      .button.primary:hover {
+        border-color: #8b5cf6;
+        background: #8b5cf6;
+      }
+    }
+
+    @media (max-width: 760px) {
+      body { min-width: 0; }
+      .page { width: calc(100% - 24px); margin: 18px auto 40px; }
+      .page-header { flex-direction: column; align-items: stretch; gap: 14px; margin-bottom: 18px; }
+      h1 { font-size: 25px; }
+      .toolbar { flex-wrap: wrap; }
+      .toolbar .button { flex: 1; }
+      .major-section { padding: 16px 12px; border-radius: 12px; }
+      .major-heading h2 { font-size: 19px; }
+      .module-header { flex-direction: column; align-items: flex-start; gap: 4px; }
+      .quiz-grid { grid-template-columns: 1fr; }
+      .equivalent-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .equivalent-row-button { grid-column: 1 / -1; min-height: 42px; }
+      .quiz-card { grid-template-columns: 1fr; padding: 14px 12px; }
+      .quiz-card > button { min-height: 42px; }
+      .answer-box { min-width: 0; flex: 1; }
+      .triangle-card { min-height: 0; }
+      .triangle-wrap { zoom: .68; }
+      .module-controls, .truth-table-controls { flex-wrap: wrap; gap: 8px; }
+      .truth-table th, .truth-table td { padding: 6px 4px; font-size: 14px; }
+      .truth-answer-box { width: 64px; min-width: 64px; }
+    }
+
+    @media (max-width: 370px) {
+      .triangle-wrap { zoom: .6; }
+    }
   </style>
 </head>
 <body>

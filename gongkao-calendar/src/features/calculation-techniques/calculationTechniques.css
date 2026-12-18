@@ -53,12 +53,14 @@
   transition: transform .15s ease, background .15s ease, box-shadow .15s ease;
 }
 
-.techniques-toolbar button:hover,
-.techniques-row-reveal:hover,
-.techniques-mark-button:hover {
-  transform: translateY(-1px);
-  background: #D1D5DB;
-  box-shadow: 0 8px 18px rgba(31, 41, 55, .12);
+@media (hover: hover) {
+  .techniques-toolbar button:hover,
+  .techniques-row-reveal:hover,
+  .techniques-mark-button:hover {
+    transform: translateY(-1px);
+    background: #D1D5DB;
+    box-shadow: 0 8px 18px rgba(31, 41, 55, .12);
+  }
 }
 
 .techniques-toolbar button.active {
@@ -103,7 +105,8 @@
   gap: 4px;
   min-width: 0;
   color: #0F172A;
-  font-size: 22px;
+  flex-wrap: wrap;
+  font-size: 20px;
   font-weight: 800;
   white-space: nowrap;
 }
@@ -112,7 +115,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 58px;
+  min-width: 44px;
   min-height: 38px;
   padding: 0 4px;
   border: 0;
@@ -212,4 +215,43 @@
   color: #64748B;
   font-size: 16px;
   text-align: center;
+}
+
+@media (max-width: 640px) {
+  .techniques-page {
+    width: calc(100% - 24px);
+    margin: 16px auto;
+  }
+
+  .techniques-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .techniques-header h1 {
+    font-size: 24px;
+  }
+
+  .techniques-toolbar button {
+    flex: 1;
+    padding: 10px 6px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+
+  .techniques-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .techniques-row-reveal {
+    grid-column: 1 / -1;
+    min-height: 42px;
+  }
+
+  .techniques-stats-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
 }

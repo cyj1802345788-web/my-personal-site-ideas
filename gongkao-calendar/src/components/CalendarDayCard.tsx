@@ -52,9 +52,13 @@ export function CalendarDayCard({ day, task, dateState, onOpen, onOpenCategory }
                   onKeyDown={(event) => event.stopPropagation()}
                   aria-label={`打开${category.fullName}`}
                 >
-                  {category.shortName}
+                  <span className="tag-full">{category.shortName}</span><span className="tag-mini">{category.miniName}</span>
                 </button>
-              ) : <span className="task-tag" key={categoryKey}>{category.shortName}</span>
+              ) : (
+                <span className="task-tag" key={categoryKey}>
+                  <span className="tag-full">{category.shortName}</span><span className="tag-mini">{category.miniName}</span>
+                </span>
+              )
             })}
           </div>
         </div>
