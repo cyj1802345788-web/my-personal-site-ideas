@@ -1,0 +1,13 @@
+{
+  "app_id": "cli_xxxxxxxxxxxxxxxx",
+  "app_secret": "在飞书开发者后台“凭证与基础信息”里复制",
+  "allowed_open_ids": [],
+  "proxy": "",
+  "agy_path": "agy",
+  "agy_model": "",
+  "agy_timeout_minutes": 15,
+  "session_idle_minutes": 30,
+  "file_pair_minutes": 10,
+  "timezone_offset_hours": 8,
+  "extra_skill_path": ""
+}

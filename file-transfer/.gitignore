@@ -1,0 +1,8 @@
+bridge/config.json
+inbox/
+outbox/
+logs/
+__pycache__/
+*.pyc
+build/
+飞书互传.exe
