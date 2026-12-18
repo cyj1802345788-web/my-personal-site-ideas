@@ -1,0 +1,137 @@
+{
+   "app_desc": {
+      "message": "Webページ、PDF、動画上に自由に描画・ハイライト・メモを追加。スクロールと完全に同期する高機能スクリーンペン。"
+   },
+   "app_name": {
+      "message": "Drawly - ウェブ画面描画・マーカーツール"
+   },
+   "cmd_toggle_interact": {
+      "message": "描画／操作モードの切り替え"
+   },
+   "cmd_toggle_toolbar": {
+      "message": "Drawlyツールバーの切り替え"
+   },
+   "drag_tip": {
+      "message": "ドラッグ: 移動 • クリック: 最小化 • ダブルクリック: 垂直固定"
+   },
+   "draw_mode_smooth": {
+      "message": "滑らか"
+   },
+   "draw_mode_vanishing": {
+      "message": "自動消去"
+   },
+   "draw_studio_title": {
+      "message": "描画スタジオ"
+   },
+   "label_draw": {
+      "message": "描画"
+   },
+   "popup_back": {
+      "message": "戻る"
+   },
+   "popup_btn_donate": {
+      "message": "寄付する"
+   },
+   "popup_btn_request": {
+      "message": "機能リクエスト"
+   },
+   "popup_btn_support": {
+      "message": "サポート"
+   },
+   "popup_cannot_pdf": {
+      "message": "PDFファイルでは動作しません"
+   },
+   "popup_cannot_pdf_sub": {
+      "message": "ブラウザ内蔵のPDF機能をご利用ください"
+   },
+   "popup_cannot_run": {
+      "message": "ここでは実行できません"
+   },
+   "popup_cannot_run_sub": {
+      "message": "通常のウェブページを開いて描画してください"
+   },
+   "popup_copied": {
+      "message": "コピー完了"
+   },
+   "popup_copy": {
+      "message": "コピー"
+   },
+   "popup_status_active": {
+      "message": "有効"
+   },
+   "popup_status_inactive": {
+      "message": "無効"
+   },
+   "popup_status_off": {
+      "message": "Drawlyはオフです。"
+   },
+   "popup_status_on": {
+      "message": "Drawlyはオンです。"
+   },
+   "slider_dim": {
+      "message": "暗さ"
+   },
+   "slider_size": {
+      "message": "サイズ"
+   },
+   "spotlight_circle": {
+      "message": "円形"
+   },
+   "spotlight_frame": {
+      "message": "フレーム"
+   },
+   "spotlight_ruler": {
+      "message": "ルーラー"
+   },
+   "stickers_clear": {
+      "message": "クリア"
+   },
+   "tool_clear_all": {
+      "message": "すべてクリア"
+   },
+   "tool_close": {
+      "message": "閉じる"
+   },
+   "tool_color_studio": {
+      "message": "カラースタジオ"
+   },
+   "tool_eraser": {
+      "message": "消しゴム"
+   },
+   "tool_highlighter": {
+      "message": "蛍光ペン"
+   },
+   "tool_laser": {
+      "message": "レーザーポインター"
+   },
+   "tool_pen": {
+      "message": "ペン"
+   },
+   "tool_redo": {
+      "message": "やり直し"
+   },
+   "tool_save": {
+      "message": "保存"
+   },
+   "tool_screenshot": {
+      "message": "スクリーンショット"
+   },
+   "tool_shapes": {
+      "message": "図形"
+   },
+   "tool_spotlight": {
+      "message": "スポットライト"
+   },
+   "tool_stickers": {
+      "message": "ステッカー"
+   },
+   "tool_text": {
+      "message": "テキスト"
+   },
+   "tool_undo": {
+      "message": "元に戻す"
+   },
+   "tool_vertical_dock": {
+      "message": "縦型ドック"
+   }
+}

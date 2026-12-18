@@ -1,0 +1,137 @@
+{
+   "app_desc": {
+      "message": "Herhangi bir web sayfası, PDF veya videoda çizin, vurgulayın ve not alın. Kaydırmayla senkronize pürüzsüz ekran çizimi."
+   },
+   "app_name": {
+      "message": "Drawly - Webde Çizim ve Sayfa İşaretleyici"
+   },
+   "cmd_toggle_interact": {
+      "message": "Çizim/Etkileşim Modunu Aç/Kapat"
+   },
+   "cmd_toggle_toolbar": {
+      "message": "Drawly Araç Çubuğunu Aç/Kapat"
+   },
+   "drag_tip": {
+      "message": "Sürükle: Taşı • Tıkla: Küçült • 2×Tıkla: Dikey Sabitle"
+   },
+   "draw_mode_smooth": {
+      "message": "Pürüzsüz"
+   },
+   "draw_mode_vanishing": {
+      "message": "Kaybolan"
+   },
+   "draw_studio_title": {
+      "message": "Çizim Stüdyosu"
+   },
+   "label_draw": {
+      "message": "Çiz"
+   },
+   "popup_back": {
+      "message": "Geri"
+   },
+   "popup_btn_donate": {
+      "message": "Bağış Yap"
+   },
+   "popup_btn_request": {
+      "message": "Özellik İste"
+   },
+   "popup_btn_support": {
+      "message": "Destek"
+   },
+   "popup_cannot_pdf": {
+      "message": "PDF dosyalarında çalıştırılamaz"
+   },
+   "popup_cannot_pdf_sub": {
+      "message": "Tarayıcının yerleşik PDF araçlarını kullanın"
+   },
+   "popup_cannot_run": {
+      "message": "Burada çalıştırılamaz"
+   },
+   "popup_cannot_run_sub": {
+      "message": "Çizim yapmak için standart bir web sayfası açın"
+   },
+   "popup_copied": {
+      "message": "Kopyalandı"
+   },
+   "popup_copy": {
+      "message": "Kopyala"
+   },
+   "popup_status_active": {
+      "message": "Aktif"
+   },
+   "popup_status_inactive": {
+      "message": "Etkin Değil"
+   },
+   "popup_status_off": {
+      "message": "Drawly kapalı."
+   },
+   "popup_status_on": {
+      "message": "Drawly açık."
+   },
+   "slider_dim": {
+      "message": "Karartma"
+   },
+   "slider_size": {
+      "message": "Boyut"
+   },
+   "spotlight_circle": {
+      "message": "Daire"
+   },
+   "spotlight_frame": {
+      "message": "Çerçeve"
+   },
+   "spotlight_ruler": {
+      "message": "Cetvel"
+   },
+   "stickers_clear": {
+      "message": "Temizle"
+   },
+   "tool_clear_all": {
+      "message": "Tümünü Temizle"
+   },
+   "tool_close": {
+      "message": "Kapat"
+   },
+   "tool_color_studio": {
+      "message": "Renk Stüdyosu"
+   },
+   "tool_eraser": {
+      "message": "Silgi"
+   },
+   "tool_highlighter": {
+      "message": "Fosforlu Kalem"
+   },
+   "tool_laser": {
+      "message": "Lazer İşaretçi"
+   },
+   "tool_pen": {
+      "message": "Çizim Kalemi"
+   },
+   "tool_redo": {
+      "message": "Yinele"
+   },
+   "tool_save": {
+      "message": "Kaydet"
+   },
+   "tool_screenshot": {
+      "message": "Ekran Görüntüsü"
+   },
+   "tool_shapes": {
+      "message": "Şekiller"
+   },
+   "tool_spotlight": {
+      "message": "Spot Işığı"
+   },
+   "tool_stickers": {
+      "message": "Çıkartmalar"
+   },
+   "tool_text": {
+      "message": "Metin"
+   },
+   "tool_undo": {
+      "message": "Geri Al"
+   },
+   "tool_vertical_dock": {
+      "message": "Dikey Sabitleme"
+   }
+}

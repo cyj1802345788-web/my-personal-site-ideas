@@ -1,0 +1,137 @@
+{
+   "app_desc": {
+      "message": "Zeichnen, hervorheben und Notizen machen auf Webseiten, PDFs oder Videos. Weiche Striche, synchronisiert mit dem Scrollen."
+   },
+   "app_name": {
+      "message": "Drawly - Auf Webseiten zeichnen & Marker"
+   },
+   "cmd_toggle_interact": {
+      "message": "Zeichnen/Interagieren umschalten"
+   },
+   "cmd_toggle_toolbar": {
+      "message": "Drawly-Symbolleiste umschalten"
+   },
+   "drag_tip": {
+      "message": "Ziehen: Bewegen • Klick: Minimieren • 2×Klick: Vertikal andocken"
+   },
+   "draw_mode_smooth": {
+      "message": "Glatt"
+   },
+   "draw_mode_vanishing": {
+      "message": "Flüchtig"
+   },
+   "draw_studio_title": {
+      "message": "Zeichen-Studio"
+   },
+   "label_draw": {
+      "message": "Zeichnen"
+   },
+   "popup_back": {
+      "message": "Zurück"
+   },
+   "popup_btn_donate": {
+      "message": "Spenden"
+   },
+   "popup_btn_request": {
+      "message": "Funktion vorschlagen"
+   },
+   "popup_btn_support": {
+      "message": "Support"
+   },
+   "popup_cannot_pdf": {
+      "message": "Nicht auf PDF-Dateien ausführbar"
+   },
+   "popup_cannot_pdf_sub": {
+      "message": "Browser-eigene PDF-Tools nutzen"
+   },
+   "popup_cannot_run": {
+      "message": "Hier nicht verfügbar"
+   },
+   "popup_cannot_run_sub": {
+      "message": "Öffnen Sie eine normale Website"
+   },
+   "popup_copied": {
+      "message": "Kopiert"
+   },
+   "popup_copy": {
+      "message": "Kopieren"
+   },
+   "popup_status_active": {
+      "message": "Aktiv"
+   },
+   "popup_status_inactive": {
+      "message": "Inaktiv"
+   },
+   "popup_status_off": {
+      "message": "Drawly ist ausgeschaltet."
+   },
+   "popup_status_on": {
+      "message": "Drawly ist eingeschaltet."
+   },
+   "slider_dim": {
+      "message": "Abdunkeln"
+   },
+   "slider_size": {
+      "message": "Größe"
+   },
+   "spotlight_circle": {
+      "message": "Kreis"
+   },
+   "spotlight_frame": {
+      "message": "Rahmen"
+   },
+   "spotlight_ruler": {
+      "message": "Lineal"
+   },
+   "stickers_clear": {
+      "message": "Löschen"
+   },
+   "tool_clear_all": {
+      "message": "Alles löschen"
+   },
+   "tool_close": {
+      "message": "Schließen"
+   },
+   "tool_color_studio": {
+      "message": "Farb-Studio"
+   },
+   "tool_eraser": {
+      "message": "Radierer"
+   },
+   "tool_highlighter": {
+      "message": "Textmarker"
+   },
+   "tool_laser": {
+      "message": "Laser-Spur"
+   },
+   "tool_pen": {
+      "message": "Zeichenstift"
+   },
+   "tool_redo": {
+      "message": "Wiederholen"
+   },
+   "tool_save": {
+      "message": "Speichern"
+   },
+   "tool_screenshot": {
+      "message": "Screenshot"
+   },
+   "tool_shapes": {
+      "message": "Formen"
+   },
+   "tool_spotlight": {
+      "message": "Spotlight"
+   },
+   "tool_stickers": {
+      "message": "Sticker"
+   },
+   "tool_text": {
+      "message": "Text"
+   },
+   "tool_undo": {
+      "message": "Rückgängig"
+   },
+   "tool_vertical_dock": {
+      "message": "Vertikal andocken"
+   }
+}

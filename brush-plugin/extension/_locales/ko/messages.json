@@ -1,0 +1,137 @@
+{
+   "app_desc": {
+      "message": "모든 웹페이지, PDF, 동영상 위에 자유롭게 그리기, 형광펜, 메모 추가. 스크롤과 완벽히 동기화되는 부드러운 화면 필기 도구."
+   },
+   "app_name": {
+      "message": "Drawly - 웹 화면 그리기 및 페이지 마커"
+   },
+   "cmd_toggle_interact": {
+      "message": "그리기/조작 모드 전환"
+   },
+   "cmd_toggle_toolbar": {
+      "message": "Drawly 툴바 전환"
+   },
+   "drag_tip": {
+      "message": "드래그: 이동 • 클릭: 최소화 • 더블클릭: 세로 고정"
+   },
+   "draw_mode_smooth": {
+      "message": "부드럽게"
+   },
+   "draw_mode_vanishing": {
+      "message": "자동 사라짐"
+   },
+   "draw_studio_title": {
+      "message": "그리기 스튜디오"
+   },
+   "label_draw": {
+      "message": "그리기"
+   },
+   "popup_back": {
+      "message": "뒤로"
+   },
+   "popup_btn_donate": {
+      "message": "후원하기"
+   },
+   "popup_btn_request": {
+      "message": "기능 요청"
+   },
+   "popup_btn_support": {
+      "message": "지원"
+   },
+   "popup_cannot_pdf": {
+      "message": "PDF 파일에서는 실행할 수 없습니다"
+   },
+   "popup_cannot_pdf_sub": {
+      "message": "브라우저 내장 PDF 도구를 사용하세요"
+   },
+   "popup_cannot_run": {
+      "message": "여기서는 실행할 수 없습니다"
+   },
+   "popup_cannot_run_sub": {
+      "message": "일반 웹페이지를 열어 그림을 그려보세요"
+   },
+   "popup_copied": {
+      "message": "복사됨"
+   },
+   "popup_copy": {
+      "message": "복사"
+   },
+   "popup_status_active": {
+      "message": "활성"
+   },
+   "popup_status_inactive": {
+      "message": "비활성"
+   },
+   "popup_status_off": {
+      "message": "Drawly가 꺼져 있습니다."
+   },
+   "popup_status_on": {
+      "message": "Drawly가 켜져 있습니다."
+   },
+   "slider_dim": {
+      "message": "어둡기"
+   },
+   "slider_size": {
+      "message": "크기"
+   },
+   "spotlight_circle": {
+      "message": "원형"
+   },
+   "spotlight_frame": {
+      "message": "프레임"
+   },
+   "spotlight_ruler": {
+      "message": "눈금자"
+   },
+   "stickers_clear": {
+      "message": "지우기"
+   },
+   "tool_clear_all": {
+      "message": "모두 지우기"
+   },
+   "tool_close": {
+      "message": "닫기"
+   },
+   "tool_color_studio": {
+      "message": "컬러 스튜디오"
+   },
+   "tool_eraser": {
+      "message": "지우개"
+   },
+   "tool_highlighter": {
+      "message": "형광펜"
+   },
+   "tool_laser": {
+      "message": "레이저 포인터"
+   },
+   "tool_pen": {
+      "message": "드로잉 펜"
+   },
+   "tool_redo": {
+      "message": "다시 실행"
+   },
+   "tool_save": {
+      "message": "저장"
+   },
+   "tool_screenshot": {
+      "message": "스크린샷"
+   },
+   "tool_shapes": {
+      "message": "도형"
+   },
+   "tool_spotlight": {
+      "message": "스포트라이트"
+   },
+   "tool_stickers": {
+      "message": "스티커"
+   },
+   "tool_text": {
+      "message": "텍스트"
+   },
+   "tool_undo": {
+      "message": "실행 취소"
+   },
+   "tool_vertical_dock": {
+      "message": "세로 고정"
+   }
+}

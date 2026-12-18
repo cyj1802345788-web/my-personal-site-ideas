@@ -1,0 +1,137 @@
+{
+   "app_desc": {
+      "message": "Рисуйте, выделяйте и делайте заметки на любых веб-страницах, PDF и видео. Плавные линии с привязкой к прокрутке."
+   },
+   "app_name": {
+      "message": "Drawly - Рисование на сайтах и маркер"
+   },
+   "cmd_toggle_interact": {
+      "message": "Переключить режим Рисование/Просмотр"
+   },
+   "cmd_toggle_toolbar": {
+      "message": "Переключить панель Drawly"
+   },
+   "drag_tip": {
+      "message": "Перетащить: Сдвиг • Клик: Свернуть • 2×Клик: Вертикально"
+   },
+   "draw_mode_smooth": {
+      "message": "Плавный"
+   },
+   "draw_mode_vanishing": {
+      "message": "Исчезающий"
+   },
+   "draw_studio_title": {
+      "message": "Студия рисования"
+   },
+   "label_draw": {
+      "message": "Рисовать"
+   },
+   "popup_back": {
+      "message": "Назад"
+   },
+   "popup_btn_donate": {
+      "message": "Поддержать"
+   },
+   "popup_btn_request": {
+      "message": "Предложить функцию"
+   },
+   "popup_btn_support": {
+      "message": "Поддержка"
+   },
+   "popup_cannot_pdf": {
+      "message": "Не работает с файлами PDF"
+   },
+   "popup_cannot_pdf_sub": {
+      "message": "Используйте встроенные функции браузера"
+   },
+   "popup_cannot_run": {
+      "message": "Недоступно на этой странице"
+   },
+   "popup_cannot_run_sub": {
+      "message": "Откройте любой сайт для рисования"
+   },
+   "popup_copied": {
+      "message": "Скопировано"
+   },
+   "popup_copy": {
+      "message": "Копировать"
+   },
+   "popup_status_active": {
+      "message": "Активен"
+   },
+   "popup_status_inactive": {
+      "message": "Неактивен"
+   },
+   "popup_status_off": {
+      "message": "Drawly выключен."
+   },
+   "popup_status_on": {
+      "message": "Drawly включен."
+   },
+   "slider_dim": {
+      "message": "Затемнение"
+   },
+   "slider_size": {
+      "message": "Размер"
+   },
+   "spotlight_circle": {
+      "message": "Круг"
+   },
+   "spotlight_frame": {
+      "message": "Рамка"
+   },
+   "spotlight_ruler": {
+      "message": "Линейка"
+   },
+   "stickers_clear": {
+      "message": "Очистить"
+   },
+   "tool_clear_all": {
+      "message": "Очистить всё"
+   },
+   "tool_close": {
+      "message": "Закрыть"
+   },
+   "tool_color_studio": {
+      "message": "Палитра цветов"
+   },
+   "tool_eraser": {
+      "message": "Ластик"
+   },
+   "tool_highlighter": {
+      "message": "Маркер"
+   },
+   "tool_laser": {
+      "message": "Лазерная указка"
+   },
+   "tool_pen": {
+      "message": "Карандаш"
+   },
+   "tool_redo": {
+      "message": "Повторить"
+   },
+   "tool_save": {
+      "message": "Сохранить"
+   },
+   "tool_screenshot": {
+      "message": "Скриншот"
+   },
+   "tool_shapes": {
+      "message": "Фигуры"
+   },
+   "tool_spotlight": {
+      "message": "Прожектор"
+   },
+   "tool_stickers": {
+      "message": "Стикеры"
+   },
+   "tool_text": {
+      "message": "Текст"
+   },
+   "tool_undo": {
+      "message": "Отменить"
+   },
+   "tool_vertical_dock": {
+      "message": "Вертикальная панель"
+   }
+}

@@ -1,0 +1,137 @@
+{
+   "app_desc": {
+      "message": "在任意网页、PDF或视频上轻松涂鸦、高亮并添加注释。平滑流畅的笔触，批注与页面滚动完美同步。"
+   },
+   "app_name": {
+      "message": "Drawly - 网页屏幕画笔与标注工具"
+   },
+   "cmd_toggle_interact": {
+      "message": "切换 绘制/交互 模式"
+   },
+   "cmd_toggle_toolbar": {
+      "message": "切换 Drawly 工具栏"
+   },
+   "drag_tip": {
+      "message": "拖动：移动 • 单击：最小化 • 双击：垂直停靠"
+   },
+   "draw_mode_smooth": {
+      "message": "平滑"
+   },
+   "draw_mode_vanishing": {
+      "message": "消逝"
+   },
+   "draw_studio_title": {
+      "message": "笔触设置"
+   },
+   "label_draw": {
+      "message": "绘制"
+   },
+   "popup_back": {
+      "message": "返回"
+   },
+   "popup_btn_donate": {
+      "message": "支持作者"
+   },
+   "popup_btn_request": {
+      "message": "建议功能"
+   },
+   "popup_btn_support": {
+      "message": "帮助支持"
+   },
+   "popup_cannot_pdf": {
+      "message": "无法在PDF原生页面运行"
+   },
+   "popup_cannot_pdf_sub": {
+      "message": "请使用浏览器自带PDF工具"
+   },
+   "popup_cannot_run": {
+      "message": "无法在此页面运行"
+   },
+   "popup_cannot_run_sub": {
+      "message": "请打开任意常规网站进行绘制"
+   },
+   "popup_copied": {
+      "message": "已复制"
+   },
+   "popup_copy": {
+      "message": "复制"
+   },
+   "popup_status_active": {
+      "message": "激活"
+   },
+   "popup_status_inactive": {
+      "message": "未激活"
+   },
+   "popup_status_off": {
+      "message": "Drawly 已关闭"
+   },
+   "popup_status_on": {
+      "message": "Drawly 已开启"
+   },
+   "slider_dim": {
+      "message": "暗度"
+   },
+   "slider_size": {
+      "message": "大小"
+   },
+   "spotlight_circle": {
+      "message": "圆形"
+   },
+   "spotlight_frame": {
+      "message": "聚焦框"
+   },
+   "spotlight_ruler": {
+      "message": "阅读条"
+   },
+   "stickers_clear": {
+      "message": "清除"
+   },
+   "tool_clear_all": {
+      "message": "清空全部"
+   },
+   "tool_close": {
+      "message": "关闭"
+   },
+   "tool_color_studio": {
+      "message": "色彩工坊"
+   },
+   "tool_eraser": {
+      "message": "橡皮擦"
+   },
+   "tool_highlighter": {
+      "message": "荧光笔"
+   },
+   "tool_laser": {
+      "message": "激光指示器"
+   },
+   "tool_pen": {
+      "message": "画笔"
+   },
+   "tool_redo": {
+      "message": "重做"
+   },
+   "tool_save": {
+      "message": "保存"
+   },
+   "tool_screenshot": {
+      "message": "截屏"
+   },
+   "tool_shapes": {
+      "message": "图形"
+   },
+   "tool_spotlight": {
+      "message": "聚光灯"
+   },
+   "tool_stickers": {
+      "message": "贴纸"
+   },
+   "tool_text": {
+      "message": "文本"
+   },
+   "tool_undo": {
+      "message": "撤销"
+   },
+   "tool_vertical_dock": {
+      "message": "垂直停靠"
+   }
+}

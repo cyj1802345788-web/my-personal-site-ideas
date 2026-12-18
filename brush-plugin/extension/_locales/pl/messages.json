@@ -1,0 +1,137 @@
+{
+   "app_desc": {
+      "message": "Rysuj, zaznaczaj i twórz notatki na stronach www, PDF i wideo z Drawly. Płynne linie i notatki zsynchronizowane z przewijaniem."
+   },
+   "app_name": {
+      "message": "Drawly - Rysowanie na stronach i zakreślacz"
+   },
+   "cmd_toggle_interact": {
+      "message": "Przełącz tryb Rysowanie/Interakcja"
+   },
+   "cmd_toggle_toolbar": {
+      "message": "Przełącz pasek narzędzi Drawly"
+   },
+   "drag_tip": {
+      "message": "Przeciągnij: Przesuń • Klik: Zwiń • 2×Klik: Dokuj pionowo"
+   },
+   "draw_mode_smooth": {
+      "message": "Gładki"
+   },
+   "draw_mode_vanishing": {
+      "message": "Znikający"
+   },
+   "draw_studio_title": {
+      "message": "Studio Rysowania"
+   },
+   "label_draw": {
+      "message": "Rysuj"
+   },
+   "popup_back": {
+      "message": "Wstecz"
+   },
+   "popup_btn_donate": {
+      "message": "Wspomóż"
+   },
+   "popup_btn_request": {
+      "message": "Zaproponuj funkcję"
+   },
+   "popup_btn_support": {
+      "message": "Pomoc"
+   },
+   "popup_cannot_pdf": {
+      "message": "Nie działa na plikach PDF"
+   },
+   "popup_cannot_pdf_sub": {
+      "message": "Użyj wbudowanych narzędzi PDF w przeglądarce"
+   },
+   "popup_cannot_run": {
+      "message": "Nie można uruchomić tutaj"
+   },
+   "popup_cannot_run_sub": {
+      "message": "Otwórz zwykłą stronę www, aby rysować"
+   },
+   "popup_copied": {
+      "message": "Skopiowano"
+   },
+   "popup_copy": {
+      "message": "Kopiuj"
+   },
+   "popup_status_active": {
+      "message": "Aktywny"
+   },
+   "popup_status_inactive": {
+      "message": "Nieaktywny"
+   },
+   "popup_status_off": {
+      "message": "Drawly jest wyłączony."
+   },
+   "popup_status_on": {
+      "message": "Drawly jest włączony."
+   },
+   "slider_dim": {
+      "message": "Przyciemnienie"
+   },
+   "slider_size": {
+      "message": "Rozmiar"
+   },
+   "spotlight_circle": {
+      "message": "Koło"
+   },
+   "spotlight_frame": {
+      "message": "Ramka"
+   },
+   "spotlight_ruler": {
+      "message": "Linijka"
+   },
+   "stickers_clear": {
+      "message": "Wyczyść"
+   },
+   "tool_clear_all": {
+      "message": "Wyczyść wszystko"
+   },
+   "tool_close": {
+      "message": "Zamknij"
+   },
+   "tool_color_studio": {
+      "message": "Studio Kolorów"
+   },
+   "tool_eraser": {
+      "message": "Gumka"
+   },
+   "tool_highlighter": {
+      "message": "Zakreślacz"
+   },
+   "tool_laser": {
+      "message": "Wskaźnik laserowy"
+   },
+   "tool_pen": {
+      "message": "Pióro do rysowania"
+   },
+   "tool_redo": {
+      "message": "Ponów"
+   },
+   "tool_save": {
+      "message": "Zapisz"
+   },
+   "tool_screenshot": {
+      "message": "Zrzut ekranu"
+   },
+   "tool_shapes": {
+      "message": "Kształty"
+   },
+   "tool_spotlight": {
+      "message": "Reflektor"
+   },
+   "tool_stickers": {
+      "message": "Naklejki"
+   },
+   "tool_text": {
+      "message": "Tekst"
+   },
+   "tool_undo": {
+      "message": "Cofnij"
+   },
+   "tool_vertical_dock": {
+      "message": "Pasek pionowy"
+   }
+}

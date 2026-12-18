@@ -1,0 +1,325 @@
+/* Drawly - Host Page Styles */
+
+#drawflow-overlay-root {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 2147483647;
+  overflow: visible;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  -webkit-user-drag: none !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   MAIN SVG DRAWING LAYER
+   • Standard Web Pages & Web Apps (PW App, slides, blogs, Docs):
+     position: absolute inside document.body — scrolls 100% natively with GPU
+   • True Native PDF Embeds in Edge & Chrome:
+     position: fixed via .df-native-pdf-layer
+   ═══════════════════════════════════════════════════════════════════════ */
+#drawflow-svg-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  min-width: 100%;
+  min-height: 100%;
+  pointer-events: none;
+  z-index: 2147483645 !important;
+  overflow: visible;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  -webkit-user-drag: none !important;
+  touch-action: pan-x pan-y !important;
+}
+
+#drawflow-svg-layer.df-native-pdf-layer {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  min-width: 100vw !important;
+  min-height: 100vh !important;
+  z-index: 2147483645 !important;
+  touch-action: pan-x pan-y !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   INNER CONTAINER LAYERS — For Physics Wallah Slides, PDF.js, Google Slides
+   Attached directly inside the slide element — GPU compositor moves
+   drawings with the slide simultaneously with 0ms latency and 0 jitter!
+   ═══════════════════════════════════════════════════════════════════════ */
+.drawflow-inner-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  min-width: 100%;
+  min-height: 100%;
+  pointer-events: none;
+  z-index: 2147483645;
+  overflow: visible;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  -webkit-user-drag: none !important;
+  touch-action: pan-x pan-y !important;
+}
+
+/* Individual drawn paths, shapes, and text NEVER intercept pointer events —
+   prevents Chrome/Edge from selecting or dragging SVG nodes! */
+#drawflow-svg-layer path,
+#drawflow-svg-layer rect,
+#drawflow-svg-layer ellipse,
+#drawflow-svg-layer line,
+#drawflow-svg-layer polygon,
+#drawflow-svg-layer text,
+#drawflow-svg-layer g,
+.drawflow-inner-svg path,
+.drawflow-inner-svg rect,
+.drawflow-inner-svg ellipse,
+.drawflow-inner-svg line,
+.drawflow-inner-svg polygon,
+.drawflow-inner-svg text,
+.drawflow-inner-svg g {
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  -webkit-user-drag: none !important;
+  pointer-events: none !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   SMART CUSTOM CURSORS (Pencil, Highlighter, Eraser)
+   ═══════════════════════════════════════════════════════════════════════ */
+:root {
+  --df-cur-pencil: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIj48cGF0aCBkPSJNMSAyMyBMNiAyMiBMMjIgNiBMMTggMiBMMiAxOCBaIiBmaWxsPSJyZ2JhKDAsMCwwLDAuNCkiIGZpbHRlcj0iYmx1cigwLjhweCkiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEsMSkiLz48cG9seWdvbiBwb2ludHM9IjEsMjMgMywxOCA2LDIxIiBmaWxsPSIjMGYxNzJhIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMC42IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlnb24gcG9pbnRzPSIzLDE4IDYsMjEgOCwxOSA1LDE2IiBmaWxsPSIjZmVkN2FhIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMC42IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlnb24gcG9pbnRzPSI1LDE2IDgsMTkgMTcsMTAgMTQsNyIgZmlsbD0iI2Y1OWUwYiIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utd2lkdGg9IjAuNiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5Z29uIHBvaW50cz0iNywxNCA4LDE5IDE3LDEwIDE2LDUiIGZpbGw9IiNmY2QzNGQiIGZpbGwtb3BhY2l0eT0iMC42Ii8+PHBvbHlnb24gcG9pbnRzPSIxNCw3IDE3LDEwIDE5LDggMTYsNSIgZmlsbD0iI2NiZDVlMSIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utd2lkdGg9IjAuNiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5Z29uIHBvaW50cz0iMTYsNSAxOSw4IDIxLDYgMTgsMyIgZmlsbD0iI2Y0M2Y1ZSIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utd2lkdGg9IjAuNiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg==') 1 23, crosshair;
+  --df-cur-highlighter: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIj48cGF0aCBkPSJNMSAyMyBMNyAyMSBMMjEgNyBMMTcgMyBMMyAxNyBaIiBmaWxsPSJyZ2JhKDAsMCwwLDAuNCkiIGZpbHRlcj0iYmx1cigwLjhweCkiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEsMSkiLz48cG9seWdvbiBwb2ludHM9IjEsMjMgMywxNyA3LDIwIDQsMjMiIGZpbGw9IiNmYWNjMTUiIHN0cm9rZT0iIzg1NGQwZSIgc3Ryb2tlLXdpZHRoPSIwLjYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWdvbiBwb2ludHM9IjMsMTcgNywyMCA5LDE4IDUsMTUiIGZpbGw9IiMzMzQxNTUiIHN0cm9rZT0iIzBmMTcyYSIgc3Ryb2tlLXdpZHRoPSIwLjYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWdvbiBwb2ludHM9IjUsMTUgOSwxOCAxOCw5IDE0LDYiIGZpbGw9IiNmZWYwOGEiIHN0cm9rZT0iIzg1NGQwZSIgc3Ryb2tlLXdpZHRoPSIwLjYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWdvbiBwb2ludHM9IjYsMTQgOSwxOCAxOCw5IDE1LDUiIGZpbGw9IiNmZGUwNDciIGZpbGwtb3BhY2l0eT0iMC43Ii8+PHBvbHlnb24gcG9pbnRzPSIxNCw2IDE4LDkgMjAsNyAxNiw0IiBmaWxsPSIjNDc1NTY5IiBzdHJva2U9IiMwZjE3MmEiIHN0cm9rZS13aWR0aD0iMC42IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjwvc3ZnPg==') 1 23, crosshair;
+  --df-cur-eraser: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIj48cG9seWdvbiBwb2ludHM9IjEzLjYsNy4wIDE4LjgsMTEuNiA4LjQsMjMuMiAzLjIsMTguNSIgZmlsbD0icmdiYSgwLDAsMCwwLjQpIiBmaWx0ZXI9ImJsdXIoMC44cHgpIi8+PHBvbHlnb24gcG9pbnRzPSIxMi42LDYuMCAxNy44LDEwLjYgMTIuNCwxNi42IDcuMiwxMS45IiBmaWxsPSIjMDI4NGM3IiBzdHJva2U9IiMwZjE3MmEiIHN0cm9rZS13aWR0aD0iMC42IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlnb24gcG9pbnRzPSI3LjIsMTEuOSAxMi40LDE2LjYgMTEuMSwxOC4xIDUuOSwxMy40IiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiMwZjE3MmEiIHN0cm9rZS13aWR0aD0iMC42IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlnb24gcG9pbnRzPSI1LjksMTMuNCAxMS4xLDE4LjEgNy40LDIyLjIgMi4yLDE3LjUiIGZpbGw9IiNmNDNmNWUiIHN0cm9rZT0iIzBmMTcyYSIgc3Ryb2tlLXdpZHRoPSIwLjYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48bGluZSB4MT0iNy40IiB5MT0iMjIuMiIgeDI9IjE5IiB5Mj0iMjIuMiIgc3Ryb2tlPSIjMzhiZGY4IiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==') 7 22, cell;
+  --df-cur-star: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyOCIgaGVpZ2h0PSIyOCIgdmlld0JveD0iMCAwIDI4IDI4IiBmaWxsPSJub25lIj4KICA8IS0tIERyb3AgU2hhZG93IC0tPgogIDxwb2x5Z29uIHBvaW50cz0iMTQsMiAxNy41LDkuNSAyNS41LDEwLjYgMTkuNiwxNi4yIDIxLDI0LjIgMTQsMjAuNCA3LDI0LjIgOC40LDE2LjIgMi41LDEwLjYgMTAuNSw5LjUiIGZpbGw9InJnYmEoMCwwLDAsMC4zOCkiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEuMiwgMS44KSIgZmlsdGVyPSJibHVyKDAuOHB4KSIvPgogIDwhLS0gQmFzZSBHb2xkZW4gQm9keSAtLT4KICA8cG9seWdvbiBwb2ludHM9IjE0LDIgMTcuNSw5LjUgMjUuNSwxMC42IDE5LjYsMTYuMiAyMSwyNC4yIDE0LDIwLjQgNywyNC4yIDguNCwxNi4yIDIuNSwxMC42IDEwLjUsOS41IiBmaWxsPSIjRjU5RTBCIiBzdHJva2U9IiM3ODM1MEYiIHN0cm9rZS13aWR0aD0iMC44IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPCEtLSBTcGVjdWxhciBUb3AgRmFjZXQgSGlnaGxpZ2h0IC0tPgogIDxwb2x5Z29uIHBvaW50cz0iMTQsMiAxNy41LDkuNSAxNCwxNCAxMC41LDkuNSIgZmlsbD0iI0ZFRjA4QSIgZmlsbC1vcGFjaXR5PSIwLjkiLz4KICA8cG9seWdvbiBwb2ludHM9IjE0LDIgMTcuNSw5LjUgMjUuNSwxMC42IDE5LjYsMTYuMiAxNCwxNCIgZmlsbD0iI0ZCQkYyNCIgZmlsbC1vcGFjaXR5PSIwLjc1Ii8+CiAgPHBvbHlnb24gcG9pbnRzPSIxNCwxNCAxOS42LDE2LjIgMjEsMjQuMiAxNCwyMC40IiBmaWxsPSIjRDk3NzA2IiBmaWxsLW9wYWNpdHk9IjAuOCIvPgogIDxwb2x5Z29uIHBvaW50cz0iMTQsMTQgMTQsMjAuNCA3LDI0LjIgOC40LDE2LjIiIGZpbGw9IiNCNDUzMDkiIGZpbGwtb3BhY2l0eT0iMC42Ii8+CiAgPHBvbHlnb24gcG9pbnRzPSIxNCwxNCA4LjQsMTYuMiAyLjUsMTAuNiAxMC41LDkuNSIgZmlsbD0iI0ZERTA0NyIgZmlsbC1vcGFjaXR5PSIwLjc1Ii8+CiAgPCEtLSBMdW1pbm91cyBTcGVjdWxhciBDZW50ZXIgQ29yZSAtLT4KICA8Y2lyY2xlIGN4PSIxNCIgY3k9IjE0IiByPSIxLjgiIGZpbGw9IiNGRkZGRkYiIGZpbGwtb3BhY2l0eT0iMC45NSIvPgogIDxjaXJjbGUgY3g9IjE0IiBjeT0iMTQiIHI9IjAuNyIgZmlsbD0iIzFFMjkzQiIvPgo8L3N2Zz4=') 14 14, crosshair;
+  --df-cur-laser: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyOCIgaGVpZ2h0PSIyOCIgdmlld0JveD0iMCAwIDI4IDI4IiBmaWxsPSJub25lIj4KICA8IS0tIFNvZnQgRHJvcCBTaGFkb3cgLS0+CiAgPHBhdGggZD0iTSA2LjggMy42IEMgNy4yIDMuMSA3LjggMy4yIDguMiAzLjcgTCAxNi4yIDYuNiBDIDE2LjggNi45IDE2LjggNy43IDE2LjMgOC4yIEwgOC40IDEyLjggQyA3LjggMTMuMSA3LjAgMTIuNyA3LjAgMTIuMCBMIDYuOCAzLjYgWiIgZmlsbD0icmdiYSgwLDAsMCwwLjM4KSIgZmlsdGVyPSJibHVyKDAuOHB4KSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMS4yLCAxLjUpIi8+CiAgPCEtLSBDeWFuIFRyYWlsaW5nIEZsYW1lIEJvZHkgLS0+CiAgPHBhdGggZD0iTSA1LjAgMi44IEMgNC4wIDUuNCAzLjYgOC41IDQuMCAxMS4yIEMgNC40IDEzLjUgNS42IDE0LjggNS4yIDE2LjUgQyA2LjAgMTguNSA3LjYgMjAuMiA5LjAgMTkuOCBDIDkuNiAxOC4yIDExLjIgMTcuNSAxMi44IDE4LjUgQyAxNC4yIDE5LjUgMTUuMCAyMi4wIDE2LjAgMjEuNiBDIDE3LjYgMjEuMCAyMC41IDIzLjIgMjIuMCAyMi4yIEMgMjAuNSAyMC41IDE4LjIgMTguNSAxOS41IDE2LjggQyAyMS4wIDE0LjggMjAuMiAxMi41IDE4LjUgMTEuNSBDIDE3LjAgMTAuNSAxOC41IDkuMCAxNy41IDcuNiBDIDE2LjUgNi4yIDE1LjAgNi41IDEzLjUgNS41IEMgMTEuNSA0LjIgOC4wIDMuMCA2LjYgMi40IFoiIGZpbGw9IiM0Q0I4RTgiIHN0cm9rZT0iIzE4MTgxQiIgc3Ryb2tlLXdpZHRoPSIxLjAiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8IS0tIFdoaXRlIFJvY2tldCBTdGVtIC0tPgogIDxwYXRoIGQ9Ik0gOS42IDExLjUgTCAxMS44IDE3LjIgQyAxMy4yIDE2LjYgMTUuNSAxNS4wIDE2LjggMTMuNSBMIDEzLjAgOS4yIFoiIGZpbGw9IiNGRkZGRkYiIHN0cm9rZT0iIzE4MTgxQiIgc3Ryb2tlLXdpZHRoPSIxLjAiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cG9seWdvbiBwb2ludHM9IjExLjgsMTAuMSAxMy4wLDkuMiAxNC44LDE1LjIgMTMuMiwxNi4yIiBmaWxsPSIjMTgxODFCIi8+CiAgPCEtLSBQdXJwbGUgQXJyb3cgSGVhZCAtLT4KICA8cGF0aCBkPSJNIDUuOCA0LjAgQyA2LjIgMy41IDYuOCAzLjYgNy4yIDQuMSBMIDE1LjIgNy4wIEMgMTUuOCA3LjMgMTUuOCA4LjEgMTUuMyA4LjYgTCA3LjQgMTMuMiBDIDYuOCAxMy41IDYuMCAxMy4xIDYuMCAxMi40IEwgNS44IDQuMCBaIiBmaWxsPSIjN0E3M0ZGIiBzdHJva2U9IiMxODE4MUIiIHN0cm9rZS13aWR0aD0iMS4xIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPGxpbmUgeDE9IjcuMCIgeTE9IjYuMiIgeDI9IjcuNCIgeTI9IjEyLjAiIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLXdpZHRoPSIxLjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwhLS0gU3BlZWQgTW90aW9uIEFjY2VudHMgLS0+CiAgPHBhdGggZD0iTSAxMC41IDIuMCBDIDExLjUgMS43IDEyLjYgMS44IDEzLjUgMi4xIiBzdHJva2U9IiMxODE4MUIiIHN0cm9rZS13aWR0aD0iMS4wIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cGF0aCBkPSJNIDIuNCA4LjIgQyAyLjAgOS41IDIuMCAxMC44IDEuOCAxMi4wIiBzdHJva2U9IiMxODE4MUIiIHN0cm9rZS13aWR0aD0iMS4wIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cGF0aCBkPSJNIDE4LjIgMy44IEMgMTkuMCAzLjQgMTkuOCA0LjAgMjAuNSAzLjYiIHN0cm9rZT0iIzE4MTgxQiIgc3Ryb2tlLXdpZHRoPSIxLjAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik0gMTkuMCAxMi41IEwgMjEuMiAxMi41IiBzdHJva2U9IiMxODE4MUIiIHN0cm9rZS13aWR0aD0iMS4wIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPC9zdmc+') 6 4, default;
+  --df-cur-text: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIj48cmVjdCB4PSIyLjUiIHk9IjIuNSIgd2lkdGg9IjE5IiBoZWlnaHQ9IjE5IiByeD0iNC41IiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMi42IiBzdHJva2UtZGFzaGFycmF5PSIyLjggMi4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNIDguNSA3IEwgMTUuNSA3IE0gMTIgNyBMIDEyIDE3IE0gOC41IDE3IEwgMTUuNSAxNyBNIDguNSA2LjggTCA4LjUgOC4yIE0gMTUuNSA2LjggTCAxNS41IDguMiBNIDguNSAxNS44IEwgOC41IDE3LjIgTSAxNS41IDE1LjggTCAxNS41IDE3LjIiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxyZWN0IHg9IjIuNSIgeT0iMi41IiB3aWR0aD0iMTkiIGhlaWdodD0iMTkiIHJ4PSI0LjUiIHN0cm9rZT0iIzE4MTgxYiIgc3Ryb2tlLXdpZHRoPSIxLjMiIHN0cm9rZS1kYXNoYXJyYXk9IjIuOCAyLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0gOC41IDcgTCAxNS41IDcgTSAxMiA3IEwgMTIgMTcgTSA4LjUgMTcgTCAxNS41IDE3IE0gOC41IDYuOCBMIDguNSA4LjIgTSAxNS41IDYuOCBMIDE1LjUgOC4yIE0gOC41IDE1LjggTCA4LjUgMTcuMiBNIDE1LjUgMTUuOCBMIDE1LjUgMTcuMiIgc3Ryb2tlPSIjMTgxODFiIiBzdHJva2Utd2lkdGg9IjEuMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9zdmc+') 12 12, text;
+  --df-cur-grab: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACBklEQVR4nO1XPa8SQRQ9M7NATDA2hFAQIAECwYaCiAm1FZF/YPEsLK20EWOwsNFQ+AP0NfyETWzobemgmMSGCsOXIRiX2R0zoxuJ+mCWtzwaTnNPNpdzz3Dv3cmSfD6PU4KetDrOBnBuAa47hO8jkYgE8PYmh/AOgMcAXtVqtafD4RCVSuU5gBcALgDcPqYBRildcM4/pFKp1+l0Wj9MJpPIZDJvOOcfCSHfAFgAyDEMxLPZrCbtdhvz+Vzz1WqFbrereSKRUGHDGPsB4P4+QSugAc91XU1msxkYY5qrOJlMNN9sNuCcKxopFoufpZQk1Bkg5JeeX9xHNBrVMRaL/RGn9OZfxVKqpTAHDahPtk+33QL/tNunNjFDDQur/1VVc/wHagAXi4XmKqqZUFiv1/+0a+eJ8vuv42Y8Hrcdx4HjOBe5XO6y3+9fmTwej+GvZ6lUguu65FpbQAixB4OB5oVC4dLzvJ35fnFT0H0JUspP/oq1Wi0sl0uECWLQgluWZa1Ho1FgcZMWUAOd70KIh51OB8cANcyze73el6DiJltAA+jV6/V6IANCiHmYBr5Op9OXtm0bJTcaDRXuhTGEfxt2f182V0IIgXK53APwKOxXsQfgbrPZ3JlUrVZVeGIiSA78MHnGGHv3v9tOXdee5z0A0D+mgdBAw5M6GzgM9MDfhYaTG/gJfOicBMvDCdwAAAAASUVORK5CYII=') 16 16, grab;
+  --df-cur-grabbing: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAByElEQVR4nO2Wv0sCYRjHv+97idygi6t2oJK0SIuBQYvdIg62BAbuDdLYEo1Gzk3hP9DYEoKQUxC01OAgeWIGtuSgXkP+ODXel4og8u7szOU+y33veN7n+b73/iSBQACLhC60OmwDsIcA9iSk9jLE3zimlE4A7P/nRhQnhCgA7sPh8GG1WoUkSacAbgkhDwCi8zQgut3ugqIoQVmW13w+H//o9XqRTqfXFUVZcTqdNwC2AWwZyU/NGvB4PFwkk0n0+32uR6MRf2e4XC7EYrGLbDZ7BeDSKgNLH7FvrBij0Wig2+1yraoq6vU6171eD/l8HqlUCoIgxPUSEwPHcVwUxcJgMGA93ZUk6bxUKv0azIz4/X6uQ6EQa0P0ejYVSmmhXC5zHQwGz6dH46u4UahewHg8vtY0jWtZltHpdGAlxMAQuBwOh1qpVEwnNzIE1ECe1+FwuJPL5TAPiIk74VOtVltexB/4JBKNmtrkWPFHvRhqIt9Lq9U6KhaLhoIjkQh7bFppgHGSyWSgR7PZRLvdZufDs9UGxgBWE4nE1CC2XAEcWD0Jv7MnCMIZpT/9a5rWn0wmGwDuMEcDlkGtS2UbmA06YzvLWLiBd6YPjeORVh8cAAAAAElFTkSuQmCC') 16 16, grabbing;
+}
+
+/* Active Drawing Mode — captures pointer input while drawing */
+#drawflow-svg-layer.df-layer-active,
+.drawflow-inner-svg.df-layer-active {
+  pointer-events: auto !important;
+  cursor: var(--df-cur-pencil) !important;
+}
+
+#drawflow-svg-layer.df-layer-active.df-cursor-highlighter,
+.drawflow-inner-svg.df-layer-active.df-cursor-highlighter {
+  cursor: var(--df-cur-highlighter) !important;
+}
+
+#drawflow-svg-layer.df-layer-active.df-cursor-eraser,
+.drawflow-inner-svg.df-layer-active.df-cursor-eraser {
+  cursor: var(--df-cur-eraser) !important;
+}
+
+#drawflow-svg-layer.df-layer-active.df-cursor-star,
+.drawflow-inner-svg.df-layer-active.df-cursor-star {
+  cursor: var(--df-cur-star) !important;
+}
+
+#drawflow-svg-layer.df-layer-active.df-cursor-laser,
+.drawflow-inner-svg.df-layer-active.df-cursor-laser {
+  cursor: var(--df-cur-laser) !important;
+}
+
+#drawflow-svg-layer.df-layer-active.df-cursor-text,
+.drawflow-inner-svg.df-layer-active.df-cursor-text {
+  cursor: var(--df-cur-text) !important;
+}
+
+/* Passthrough Mode — default idle mode allowing 100% native 0-latency scroll */
+#drawflow-svg-layer.df-layer-passthrough,
+.drawflow-inner-svg.df-layer-passthrough {
+  pointer-events: none !important;
+}
+
+/* Smart Active Cursor Feedback on page */
+html.df-draw-active,
+html.df-draw-active body {
+  cursor: var(--df-cur-pencil) !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+
+html.df-draw-vanishing,
+html.df-draw-vanishing body {
+  cursor: var(--df-cur-vanishing, var(--df-cur-pencil)) !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+
+html.df-draw-highlighter,
+html.df-draw-highlighter body {
+  cursor: var(--df-cur-highlighter) !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+
+html.df-draw-eraser,
+html.df-draw-eraser body {
+  cursor: var(--df-cur-eraser) !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+
+html.df-draw-laser,
+html.df-draw-laser body {
+  cursor: var(--df-cur-laser) !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+
+html.df-draw-text,
+html.df-draw-text body {
+  cursor: var(--df-cur-text) !important;
+}
+
+/* Keep active tool cursor consistent across page prose and links while drawing */
+:is(html.df-draw-active, html.df-draw-vanishing, html.df-draw-highlighter, html.df-draw-eraser, html.df-draw-text, html.df-draw-star, html.df-draw-laser) :where(*:not(.df-text-input-box):not(.df-text-input-box *):not(#drawflow-overlay-root):not(#drawflow-overlay-root *)) {
+  cursor: inherit !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  -webkit-user-drag: none !important;
+}
+
+/* Native text cursor & selection ONLY for genuine typing / search / editor fields */
+:is(html.df-draw-active, html.df-draw-vanishing, html.df-draw-highlighter, html.df-draw-eraser, html.df-draw-text, html.df-draw-star, html.df-draw-laser) :is(
+  input:not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]):not([type="file"]):not([type="image"]):not([type="color"]),
+  textarea, [contenteditable="true"], [contenteditable=""], [contenteditable="plaintext-only"],
+  [role="textbox"], [role="searchbox"], [role="combobox"],
+  #searchform, #searchform *, form#tsf, form#tsf *, form[role="search"], form[role="search"] *, search, search *,
+  .RNNXgb, .RNNXgb *, .SDkEP, .SDkEP *, .a4bIc, .a4bIc *, .A8SBwf, .A8SBwf *, .minidiv, .minidiv *, .gLFyf, .gLFyf *,
+  ytd-searchbox, ytd-searchbox *, .cdx-text-input, .cdx-text-input *
+) {
+  cursor: text !important;
+  user-select: text !important;
+  -webkit-user-select: text !important;
+  pointer-events: auto !important;
+}
+
+/* Native pointer cursor for clickable options, buttons, radios, checkboxes, select dropdowns & PDF toolbar */
+:is(html.df-draw-active, html.df-draw-vanishing, html.df-draw-highlighter, html.df-draw-eraser, html.df-draw-text, html.df-draw-star, html.df-draw-laser) :is(
+  select, option, optgroup,
+  button, summary, label[for],
+  input[type="button"], input[type="submit"], input[type="reset"], input[type="checkbox"], input[type="radio"], input[type="range"],
+  .cdx-radio, .cdx-radio *, .cdx-checkbox, .cdx-checkbox *, .cdx-button, .vector-pinnable-header-toggle-button,
+  [role="button"], [role="tab"], [role="menuitem"], [role="switch"], [role="checkbox"], [role="radio"],
+  [role="combobox"], [role="listbox"], [role="option"],
+  .cursor-pointer, .cursor-pointer *, [style*="cursor: pointer"], [style*="cursor:pointer"],
+  .XDyW0e, .XDyW0e *, .BKRPfd, .BKRPfd *, .Gdd5U, .Gdd5U *, .dRYYxd, .dRYYxd *, .iblpc, .iblpc *,
+  viewer-toolbar, viewer-page-selector, #toolbarViewer, #toolbarContainer
+) {
+  cursor: pointer !important;
+}
+
+/* Toolbar root cursor shield & global dragging state */
+#drawflow-overlay-root {
+  pointer-events: none !important;
+}
+
+html.df-toolbar-dragging,
+html.df-toolbar-dragging * {
+  cursor: var(--df-cur-grabbing) !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   ADVANCED VANISHING INK (0ms Latency Studio Neon & Ethereal Dissolve)
+   • 0ms direct GPU-vector tracking during active drawing (zero filter lag)
+   • Color-synchronized multi-layer optical bloom on release
+   • Fluid GPU-composited harmonic breathing pulse (1.6s ease-in-out)
+   • High-fidelity stardust mist vaporization
+   ═══════════════════════════════════════════════════════════════════════ */
+@keyframes df-neon-glow-pulse {
+  0%, 100% {
+    opacity: 0.93;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.df-vanishing-stroke {
+  animation: df-neon-glow-pulse 1.6s ease-in-out infinite !important;
+  pointer-events: none !important;
+  will-change: opacity;
+}
+
+/* Active drawing state: 100% 0ms latency synchronous tracking under pen tip */
+.df-vanishing-stroke.df-vanishing-drawing {
+  animation: none !important;
+  will-change: auto !important;
+}
+
+.df-vanishing-stroke.df-fading-out {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   ADVANCED FLUORESCENT HIGHLIGHTER
+   • Calibrated saturation & brightness boost for crystal clear readability
+   ═══════════════════════════════════════════════════════════════════════ */
+.df-highlighter-stroke {
+  mix-blend-mode: normal !important;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none !important;
+  filter: saturate(150%) brightness(104%);
+  transition: opacity 0.2s ease;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   SWEET ATTRACTIVE STAR MARKERS & NOTE STAMPS
+   ═══════════════════════════════════════════════════════════════════════ */
+.df-star-marker {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: df-star-pop 0.24s cubic-bezier(0.175, 0.885, 0.32, 1.275) backwards;
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.35));
+  pointer-events: auto !important;
+  cursor: pointer;
+  transition: transform 0.16s cubic-bezier(0.175, 0.885, 0.32, 1.275), filter 0.16s ease;
+}
+
+.df-star-marker:hover {
+  transform: scale(1.25);
+  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.65)) drop-shadow(0 2px 6px rgba(0, 0, 0, 0.5));
+}
+
+@keyframes df-star-pop {
+  0% {
+    transform: scale(0.12) rotate(-26deg);
+    opacity: 0;
+  }
+  65% {
+    transform: scale(1.24) rotate(5deg);
+    opacity: 1;
+  }
+  85% {
+    transform: scale(0.94) rotate(-1.5deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+html.df-draw-star,
+html.df-draw-star body {
+  cursor: var(--df-cur-star) !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}

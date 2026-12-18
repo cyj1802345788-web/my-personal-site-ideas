@@ -1,0 +1,137 @@
+{
+   "app_desc": {
+      "message": "Dibuja, resalta y anota en cualquier página web, PDF o video con Drawly. Trazos suaves y notas sincronizadas con el scroll."
+   },
+   "app_name": {
+      "message": "Drawly - Dibujar en Web y Marcador de Páginas"
+   },
+   "cmd_toggle_interact": {
+      "message": "Alternar modo Dibujar/Interactuar"
+   },
+   "cmd_toggle_toolbar": {
+      "message": "Alternar barra de herramientas Drawly"
+   },
+   "drag_tip": {
+      "message": "Arrastrar: Mover • Clic: Minimizar • 2×Clic: Acoplar vertical"
+   },
+   "draw_mode_smooth": {
+      "message": "Suave"
+   },
+   "draw_mode_vanishing": {
+      "message": "Fugaz"
+   },
+   "draw_studio_title": {
+      "message": "Estudio de Dibujo"
+   },
+   "label_draw": {
+      "message": "Dibujar"
+   },
+   "popup_back": {
+      "message": "Atrás"
+   },
+   "popup_btn_donate": {
+      "message": "Donar"
+   },
+   "popup_btn_request": {
+      "message": "Sugerir Función"
+   },
+   "popup_btn_support": {
+      "message": "Soporte"
+   },
+   "popup_cannot_pdf": {
+      "message": "No disponible en archivos PDF"
+   },
+   "popup_cannot_pdf_sub": {
+      "message": "Usa las herramientas PDF del navegador"
+   },
+   "popup_cannot_run": {
+      "message": "No se puede ejecutar aquí"
+   },
+   "popup_cannot_run_sub": {
+      "message": "Abre cualquier sitio web para dibujar"
+   },
+   "popup_copied": {
+      "message": "Copiado"
+   },
+   "popup_copy": {
+      "message": "Copiar"
+   },
+   "popup_status_active": {
+      "message": "Activo"
+   },
+   "popup_status_inactive": {
+      "message": "Inactivo"
+   },
+   "popup_status_off": {
+      "message": "Drawly está desactivado."
+   },
+   "popup_status_on": {
+      "message": "Drawly está activado."
+   },
+   "slider_dim": {
+      "message": "Atenuar"
+   },
+   "slider_size": {
+      "message": "Tamaño"
+   },
+   "spotlight_circle": {
+      "message": "Círculo"
+   },
+   "spotlight_frame": {
+      "message": "Marco"
+   },
+   "spotlight_ruler": {
+      "message": "Regla"
+   },
+   "stickers_clear": {
+      "message": "Limpiar"
+   },
+   "tool_clear_all": {
+      "message": "Borrar Todo"
+   },
+   "tool_close": {
+      "message": "Cerrar"
+   },
+   "tool_color_studio": {
+      "message": "Estudio de Color"
+   },
+   "tool_eraser": {
+      "message": "Borrador"
+   },
+   "tool_highlighter": {
+      "message": "Resaltador"
+   },
+   "tool_laser": {
+      "message": "Rastro Láser"
+   },
+   "tool_pen": {
+      "message": "Lápiz de Dibujo"
+   },
+   "tool_redo": {
+      "message": "Rehacer"
+   },
+   "tool_save": {
+      "message": "Guardar"
+   },
+   "tool_screenshot": {
+      "message": "Captura"
+   },
+   "tool_shapes": {
+      "message": "Formas"
+   },
+   "tool_spotlight": {
+      "message": "Foco"
+   },
+   "tool_stickers": {
+      "message": "Pegatinas"
+   },
+   "tool_text": {
+      "message": "Texto"
+   },
+   "tool_undo": {
+      "message": "Deshacer"
+   },
+   "tool_vertical_dock": {
+      "message": "Acoplamiento Vertical"
+   }
+}

@@ -10,7 +10,7 @@
 | [公考背诵日历](gongkao-calendar/) | 待补充 | 整理中 |
 | [简历助手插件](resume-helper/) | 待补充 | 整理中 |
 | [MIDAS MGT 建模流程](midas-mgt/) | 待补充 | 整理中 |
-| [画笔插件](brush-plugin/) | 待补充 | 整理中 |
+| [画笔插件](brush-plugin/) | 基于开源插件 Drawly 1.0.4 修改的浏览器画笔插件：点一下图标就能在网页上画，默认红色细笔。 | 已整理 |
 | [备忘录](memo/) | 待补充 | 整理中 |
 | [行测算分](xingce-score/) | 待补充 | 整理中 |
 | [文件互传项目](file-transfer/) | 待补充 | 整理中 |

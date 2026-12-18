@@ -1,0 +1,137 @@
+{
+   "app_desc": {
+      "message": "Disegna, evidenzia e annota su qualsiasi pagina web, PDF o video. Tratti fluidi e note sincronizzate con lo scorrimento."
+   },
+   "app_name": {
+      "message": "Drawly - Disegna sul Web ed Evidenziatore"
+   },
+   "cmd_toggle_interact": {
+      "message": "Attiva/disattiva modalità Disegno/Interazione"
+   },
+   "cmd_toggle_toolbar": {
+      "message": "Attiva/disattiva barra degli strumenti Drawly"
+   },
+   "drag_tip": {
+      "message": "Trascina: Sposta • Clic: Riduci • 2×Clic: Ancoraggio verticale"
+   },
+   "draw_mode_smooth": {
+      "message": "Fluido"
+   },
+   "draw_mode_vanishing": {
+      "message": "Temporaneo"
+   },
+   "draw_studio_title": {
+      "message": "Studio di Disegno"
+   },
+   "label_draw": {
+      "message": "Disegna"
+   },
+   "popup_back": {
+      "message": "Indietro"
+   },
+   "popup_btn_donate": {
+      "message": "Dona"
+   },
+   "popup_btn_request": {
+      "message": "Suggerisci Funzione"
+   },
+   "popup_btn_support": {
+      "message": "Supporto"
+   },
+   "popup_cannot_pdf": {
+      "message": "Non disponibile sui file PDF"
+   },
+   "popup_cannot_pdf_sub": {
+      "message": "Usa gli strumenti PDF del browser"
+   },
+   "popup_cannot_run": {
+      "message": "Impossibile eseguire qui"
+   },
+   "popup_cannot_run_sub": {
+      "message": "Apri un normale sito web per disegnare"
+   },
+   "popup_copied": {
+      "message": "Copiato"
+   },
+   "popup_copy": {
+      "message": "Copia"
+   },
+   "popup_status_active": {
+      "message": "Attivo"
+   },
+   "popup_status_inactive": {
+      "message": "Inattivo"
+   },
+   "popup_status_off": {
+      "message": "Drawly è disattivato."
+   },
+   "popup_status_on": {
+      "message": "Drawly è attivo."
+   },
+   "slider_dim": {
+      "message": "Oscuramento"
+   },
+   "slider_size": {
+      "message": "Dimensione"
+   },
+   "spotlight_circle": {
+      "message": "Cerchio"
+   },
+   "spotlight_frame": {
+      "message": "Cornice"
+   },
+   "spotlight_ruler": {
+      "message": "Righello"
+   },
+   "stickers_clear": {
+      "message": "Cancella"
+   },
+   "tool_clear_all": {
+      "message": "Cancella Tutto"
+   },
+   "tool_close": {
+      "message": "Chiudi"
+   },
+   "tool_color_studio": {
+      "message": "Studio Colori"
+   },
+   "tool_eraser": {
+      "message": "Gomma"
+   },
+   "tool_highlighter": {
+      "message": "Evidenziatore"
+   },
+   "tool_laser": {
+      "message": "Puntatore Laser"
+   },
+   "tool_pen": {
+      "message": "Penna da Disegno"
+   },
+   "tool_redo": {
+      "message": "Ripeti"
+   },
+   "tool_save": {
+      "message": "Salva"
+   },
+   "tool_screenshot": {
+      "message": "Istantanea"
+   },
+   "tool_shapes": {
+      "message": "Forme"
+   },
+   "tool_spotlight": {
+      "message": "Riflettore"
+   },
+   "tool_stickers": {
+      "message": "Adesivi"
+   },
+   "tool_text": {
+      "message": "Testo"
+   },
+   "tool_undo": {
+      "message": "Annulla"
+   },
+   "tool_vertical_dock": {
+      "message": "Barra Verticale"
+   }
+}

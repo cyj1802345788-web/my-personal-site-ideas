@@ -1,0 +1,137 @@
+{
+   "app_desc": {
+      "message": "Draw, highlight, and annotate on any webpage, PDF, or video with Drawly. Smooth screen drawing and notes synced to scroll."
+   },
+   "app_name": {
+      "message": "Drawly - Draw on Web & Page Marker"
+   },
+   "cmd_toggle_interact": {
+      "message": "Toggle Draw/Interact mode"
+   },
+   "cmd_toggle_toolbar": {
+      "message": "Toggle Drawly Toolbar"
+   },
+   "drag_tip": {
+      "message": "Drag: Move • Click: Minimize • 2×Click: Vertical Dock"
+   },
+   "draw_mode_smooth": {
+      "message": "Smooth"
+   },
+   "draw_mode_vanishing": {
+      "message": "Vanishing"
+   },
+   "draw_studio_title": {
+      "message": "Draw Studio"
+   },
+   "label_draw": {
+      "message": "Draw"
+   },
+   "popup_back": {
+      "message": "Back"
+   },
+   "popup_btn_donate": {
+      "message": "Donate"
+   },
+   "popup_btn_request": {
+      "message": "Request Feature"
+   },
+   "popup_btn_support": {
+      "message": "Support"
+   },
+   "popup_cannot_pdf": {
+      "message": "Cannot run on PDF files"
+   },
+   "popup_cannot_pdf_sub": {
+      "message": "Use browser built-in PDF tools"
+   },
+   "popup_cannot_run": {
+      "message": "Cannot run here"
+   },
+   "popup_cannot_run_sub": {
+      "message": "Open any standard website to draw"
+   },
+   "popup_copied": {
+      "message": "Copied"
+   },
+   "popup_copy": {
+      "message": "Copy"
+   },
+   "popup_status_active": {
+      "message": "Active"
+   },
+   "popup_status_inactive": {
+      "message": "Inactive"
+   },
+   "popup_status_off": {
+      "message": "Drawly is off."
+   },
+   "popup_status_on": {
+      "message": "Drawly is on."
+   },
+   "slider_dim": {
+      "message": "Dim"
+   },
+   "slider_size": {
+      "message": "Size"
+   },
+   "spotlight_circle": {
+      "message": "Circle"
+   },
+   "spotlight_frame": {
+      "message": "Frame"
+   },
+   "spotlight_ruler": {
+      "message": "Ruler"
+   },
+   "stickers_clear": {
+      "message": "Clear"
+   },
+   "tool_clear_all": {
+      "message": "Clear All"
+   },
+   "tool_close": {
+      "message": "Close"
+   },
+   "tool_color_studio": {
+      "message": "Color Studio"
+   },
+   "tool_eraser": {
+      "message": "Eraser"
+   },
+   "tool_highlighter": {
+      "message": "Highlighter"
+   },
+   "tool_laser": {
+      "message": "Pointer Trail"
+   },
+   "tool_pen": {
+      "message": "Draw Pen"
+   },
+   "tool_redo": {
+      "message": "Redo"
+   },
+   "tool_save": {
+      "message": "Save"
+   },
+   "tool_screenshot": {
+      "message": "Screenshot"
+   },
+   "tool_shapes": {
+      "message": "Shapes"
+   },
+   "tool_spotlight": {
+      "message": "Spotlight"
+   },
+   "tool_stickers": {
+      "message": "Stickers"
+   },
+   "tool_text": {
+      "message": "Text"
+   },
+   "tool_undo": {
+      "message": "Undo"
+   },
+   "tool_vertical_dock": {
+      "message": "Vertical Dock"
+   }
+}
