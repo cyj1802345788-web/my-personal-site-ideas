@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>简历助手</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <header>
+    <div class="top">
+      <label class="ver">简历版本
+        <select id="version"></select>
+      </label>
+      <button id="manage" title="编辑资料、新增/替换简历版本">资料管理</button>
+    </div>
+    <div class="actions">
+      <button id="page" class="primary">自动填写整页（Alt+Shift+A）</button>
+      <button id="region" title="点击后，在网页上移动鼠标会框出识别到的区域，点一下选定">填写区域</button>
+    </div>
+    <p class="tip">建议顺序：先自动填写整页；某一块没填好，点“填写区域”再到网页上点选那一块；单个框没填好，在网页上点一下那个框，再点下面的条目。没有选中输入框时，点击条目会复制到剪贴板。</p>
+    <input id="search" type="search" placeholder="搜索条目，例如 邮箱、远航物流">
+  </header>
+  <main id="list"></main>
+  <div id="toast" hidden></div>
+  <script type="module" src="sidepanel.js"></script>
+</body>
+</html>

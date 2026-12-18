@@ -1,0 +1,381 @@
+{
+  "schemaVersion": 2,
+  "dataVersion": 1,
+  "activeVersionId": "ops",
+  "updatedAt": "2026-12-18",
+  "common": {
+    "name": "林小舟",
+    "gender": "",
+    "birthDate": "2001-03-15",
+    "age": "25",
+    "ethnicity": "汉族",
+    "politicalStatus": "共青团员",
+    "nationality": "中国",
+    "health": "健康",
+    "maritalStatus": "未婚",
+    "heightCm": "175",
+    "weightKg": "68",
+    "visionLeft": "",
+    "visionRight": "",
+    "visionLeftCorrected": "",
+    "visionRightCorrected": "",
+    "idType": "居民身份证",
+    "idCard": "000000200103150000",
+    "phone": "13800001234",
+    "email": "xiaozhou@example.com",
+    "currentCity": "浙江杭州",
+    "nativePlace": "浙江绍兴",
+    "domicile": "浙江绍兴",
+    "birthPlace": "浙江省绍兴市",
+    "address": "浙江省杭州市示例区滨江交通大学",
+    "postalCode": "",
+    "emergencyContact": "林大海",
+    "emergencyPhone": "13900005678",
+    "emergencyRelation": "",
+    "professionalTitle": "",
+    "targetCity": "",
+    "highestEducation": "硕士研究生",
+    "highestDegree": "硕士",
+    "currentSchool": "滨江交通大学",
+    "currentMajor": "交通运输",
+    "enrollmentDate": "2024-09-01",
+    "graduationDate": "2027-06-30",
+    "graduationYear": "2027",
+    "englishLevel": "CET6",
+    "englishScore": "520",
+    "mandarin": "二级甲等",
+    "certificates": "大学英语六级（CET6，520分）；全国普通话二级甲等",
+    "selfEvaluation": "",
+    "hobbies": ""
+  },
+  "versions": [
+    {
+      "id": "ops",
+      "name": "运营岗",
+      "note": "供应链、采购、计划类岗位（示例资料，全部为虚构）",
+      "basic": {
+        "targetPosition": "供应链运营/物流工程师",
+        "languageSkills": "英语CET6（520）；普通话二级甲等",
+        "professionalSkills": "熟练使用Excel；掌握SQL基础查询及Python数据分析；能使用Power BI制作数据报表。"
+      },
+      "education": [
+        {
+          "school": "滨江交通大学",
+          "college": "交通运输学院",
+          "major": "交通运输",
+          "level": "硕士研究生",
+          "degree": "硕士",
+          "mode": "全日制",
+          "startDate": "2024-09-01",
+          "endDate": "2027-06-30",
+          "gpa": "88.50",
+          "rank": "",
+          "description": "加权平均成绩88.50；2025年学业奖学金一等奖",
+          "courses": ""
+        },
+        {
+          "school": "南湖理工学院",
+          "college": "土木工程学院",
+          "major": "土木工程",
+          "level": "本科",
+          "degree": "学士",
+          "mode": "全日制",
+          "startDate": "2022-09-01",
+          "endDate": "2024-06-30",
+          "gpa": "85.20",
+          "rank": "前15%",
+          "description": "加权平均成绩85.20；专业排名前15%",
+          "courses": ""
+        }
+      ],
+      "internships": [
+        {
+          "company": "星河供应链管理有限公司",
+          "position": "供应链运营实习生",
+          "department": "",
+          "city": "",
+          "startDate": "2025-04",
+          "endDate": "2026-04",
+          "description": "需求计划与库存管理：整理订单和出入库记录，分析缺货风险，协助编制补货计划和库存报表。\n供应商协同：协助对接供应商，跟踪订单交期和到货情况，登记并跟进交付异常。"
+        },
+        {
+          "company": "远航物流集团有限公司",
+          "position": "仓储物流助理",
+          "department": "",
+          "city": "",
+          "startDate": "2024-11",
+          "endDate": "2025-02",
+          "description": "协助录入并核对出入库记录，参与月末库存盘点，按周汇总延误、破损等异常清单。"
+        }
+      ],
+      "projects": [
+        {
+          "name": "城市公交线网客流分析",
+          "role": "主要负责人",
+          "startDate": "2026-05",
+          "endDate": "2026-08",
+          "description": "整理公交刷卡和线路数据，搭建客流分析表，找出高峰时段拥挤的线路和站点，提出发车间隔调整建议。"
+        },
+        {
+          "name": "仓库拣货路径优化",
+          "role": "小组成员",
+          "startDate": "2025-09",
+          "endDate": "2025-10",
+          "description": "用 Python 模拟仓库拣货过程，比较三种拣货路径算法的走行距离和耗时，整理成对比报告。"
+        }
+      ],
+      "campus": [
+        {
+          "organization": "滨江交通大学研究生会",
+          "position": "干事",
+          "startDate": "2024-09",
+          "endDate": "2025-06",
+          "description": "参与校园活动的策划、流程设计和现场执行，协助组织毕业晚会，负责场地、人员和物资的衔接。"
+        }
+      ],
+      "awards": [
+        {
+          "fullName": "第三届示例杯全国大学生数据分析竞赛全国二等奖",
+          "name": "第三届示例杯全国大学生数据分析竞赛",
+          "level": "全国",
+          "result": "二等奖",
+          "date": "2025-12-01",
+          "issuer": "",
+          "description": ""
+        },
+        {
+          "fullName": "第五届示例杯数学建模挑战赛研究生组二等奖",
+          "name": "第五届示例杯数学建模挑战赛",
+          "level": "全国",
+          "result": "研究生组二等奖",
+          "date": "2025-08-01",
+          "issuer": "",
+          "description": ""
+        },
+        {
+          "fullName": "示例省研究生创新大赛一等奖",
+          "name": "示例省研究生创新大赛",
+          "level": "省级",
+          "result": "一等奖",
+          "date": "2026-08-01",
+          "issuer": "",
+          "description": ""
+        },
+        {
+          "fullName": "示例全国物流设计大赛三等奖",
+          "name": "示例全国物流设计大赛",
+          "level": "全国",
+          "result": "三等奖",
+          "date": "2026-08-01",
+          "issuer": "",
+          "description": ""
+        },
+        {
+          "fullName": "学业奖学金一等奖",
+          "name": "学业奖学金",
+          "level": "校级",
+          "result": "一等奖",
+          "date": "2025",
+          "issuer": "滨江交通大学",
+          "description": ""
+        },
+        {
+          "fullName": "学业奖学金二等奖",
+          "name": "学业奖学金",
+          "level": "校级",
+          "result": "二等奖",
+          "date": "2024",
+          "issuer": "滨江交通大学",
+          "description": ""
+        },
+        {
+          "fullName": "2022-2023年度三好学生",
+          "name": "三好学生",
+          "level": "院级",
+          "result": "",
+          "date": "2023",
+          "issuer": "南湖理工学院",
+          "description": "2022-2023年度"
+        }
+      ],
+      "certificates": [
+        {
+          "name": "大学英语六级（CET6）",
+          "score": "520",
+          "date": "2023-08-01",
+          "issuer": ""
+        },
+        {
+          "name": "普通话水平测试二级甲等",
+          "score": "",
+          "date": "",
+          "issuer": ""
+        }
+      ]
+    },
+    {
+      "id": "tech",
+      "name": "技术岗",
+      "note": "工程、设计、检测类岗位（示例资料，全部为虚构）",
+      "basic": {
+        "targetPosition": "工程技术/研发岗",
+        "languageSkills": "英语CET6（520）；全国普通话二级甲等",
+        "professionalSkills": "熟练使用Excel；会用Revit、CAD、PKPM、MIDAS等工程软件"
+      },
+      "education": [
+        {
+          "school": "滨江交通大学",
+          "college": "交通运输学院",
+          "major": "交通运输",
+          "level": "硕士研究生",
+          "degree": "硕士",
+          "mode": "全日制",
+          "startDate": "2024-09-01",
+          "endDate": "2027-06-30",
+          "gpa": "88.50",
+          "rank": "",
+          "description": "加权平均成绩88.50；2025年学业奖学金一等奖",
+          "courses": "交通规划、运筹学、物流系统分析"
+        },
+        {
+          "school": "南湖理工学院",
+          "college": "土木工程学院",
+          "major": "土木工程",
+          "level": "本科",
+          "degree": "学士",
+          "mode": "全日制",
+          "startDate": "2022-09-01",
+          "endDate": "2024-06-30",
+          "gpa": "85.20",
+          "rank": "前15%",
+          "description": "加权平均成绩85.20；专业排名前15%",
+          "courses": "工程地质与地基基础、混凝土结构设计、工程力学"
+        }
+      ],
+      "internships": [
+        {
+          "company": "蓝桥工程设计研究院",
+          "position": "辅助设计",
+          "department": "",
+          "city": "",
+          "startDate": "2022-05",
+          "endDate": "2023-03",
+          "description": "协助整理基坑工程设计资料，参与支护方案分析；跟进监测点布设，整理监测数据并跟踪变形情况。"
+        },
+        {
+          "company": "安居房屋检测有限公司",
+          "position": "房屋安全鉴定助理",
+          "department": "",
+          "city": "",
+          "startDate": "2024-11",
+          "endDate": "2025-11",
+          "description": "配合开展房屋现场检测，记录构件尺寸、裂缝和损伤情况，整理检测数据和照片资料。"
+        }
+      ],
+      "projects": [
+        {
+          "name": "城市公交线网客流分析",
+          "role": "主要负责人",
+          "startDate": "2026-05",
+          "endDate": "2026-08",
+          "description": "整理公交刷卡和线路数据，搭建客流分析表，找出高峰时段拥挤的线路和站点，提出发车间隔调整建议。"
+        },
+        {
+          "name": "仓库拣货路径优化",
+          "role": "小组成员",
+          "startDate": "2025-09",
+          "endDate": "2025-10",
+          "description": "用 Python 模拟仓库拣货过程，比较三种拣货路径算法的走行距离和耗时，整理成对比报告。"
+        }
+      ],
+      "campus": [
+        {
+          "organization": "滨江交通大学研究生会",
+          "position": "干事",
+          "startDate": "2024-09",
+          "endDate": "2025-06",
+          "description": "参与校园活动的策划、流程设计和现场执行，协助组织毕业晚会，负责场地、人员和物资的衔接。"
+        }
+      ],
+      "awards": [
+        {
+          "fullName": "第三届示例杯全国大学生数据分析竞赛全国二等奖",
+          "name": "第三届示例杯全国大学生数据分析竞赛",
+          "level": "全国",
+          "result": "二等奖",
+          "date": "2025-12-01",
+          "issuer": "",
+          "description": ""
+        },
+        {
+          "fullName": "第五届示例杯数学建模挑战赛研究生组二等奖",
+          "name": "第五届示例杯数学建模挑战赛",
+          "level": "全国",
+          "result": "研究生组二等奖",
+          "date": "2025-08-01",
+          "issuer": "",
+          "description": ""
+        },
+        {
+          "fullName": "示例省研究生创新大赛一等奖",
+          "name": "示例省研究生创新大赛",
+          "level": "省级",
+          "result": "一等奖",
+          "date": "2026-08-01",
+          "issuer": "",
+          "description": ""
+        },
+        {
+          "fullName": "示例全国物流设计大赛三等奖",
+          "name": "示例全国物流设计大赛",
+          "level": "全国",
+          "result": "三等奖",
+          "date": "2026-08-01",
+          "issuer": "",
+          "description": ""
+        },
+        {
+          "fullName": "学业奖学金一等奖",
+          "name": "学业奖学金",
+          "level": "校级",
+          "result": "一等奖",
+          "date": "2025",
+          "issuer": "滨江交通大学",
+          "description": ""
+        },
+        {
+          "fullName": "学业奖学金二等奖",
+          "name": "学业奖学金",
+          "level": "校级",
+          "result": "二等奖",
+          "date": "2024",
+          "issuer": "滨江交通大学",
+          "description": ""
+        },
+        {
+          "fullName": "2022-2023年度三好学生",
+          "name": "三好学生",
+          "level": "院级",
+          "result": "",
+          "date": "2023",
+          "issuer": "南湖理工学院",
+          "description": "2022-2023年度"
+        }
+      ],
+      "certificates": [
+        {
+          "name": "大学英语六级（CET6）",
+          "score": "520",
+          "date": "2023-08-01",
+          "issuer": ""
+        },
+        {
+          "name": "普通话水平测试二级甲等",
+          "score": "",
+          "date": "",
+          "issuer": ""
+        }
+      ]
+    }
+  ]
+}

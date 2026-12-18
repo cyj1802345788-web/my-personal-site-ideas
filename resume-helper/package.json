@@ -1,0 +1,17 @@
+{
+  "name": "resume-helper-edge",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Edge 网申简历助手：点哪填哪、按区域补填、多版本简历切换",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/build.mjs --watch",
+    "test": "node --test tests/",
+    "check": "npm run test && npm run build"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "jsdom": "24.1.3"
+  }
+}

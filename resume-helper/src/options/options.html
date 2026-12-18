@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>简历助手 · 资料管理</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="layout">
+    <aside>
+      <h1>简历助手</h1>
+      <h2>简历版本</h2>
+      <div id="versions"></div>
+      <div class="btns">
+        <button id="newVersion">新建空白版本</button>
+        <button id="dupVersion">复制当前编辑的版本</button>
+      </div>
+      <h2>导入 / 导出</h2>
+      <div class="btns">
+        <button id="importBtn">导入 JSON 文件…</button>
+        <input id="importFile" type="file" accept=".json,application/json" hidden>
+        <button id="exportVersion">导出当前编辑的版本</button>
+        <button id="exportAll">导出全部资料（备份）</button>
+        <button id="restore">恢复为插件内置资料</button>
+        <button id="restoreBackup" hidden>恢复自动更新前的资料</button>
+      </div>
+      <div id="importBox" hidden></div>
+      <p class="hint">资料只保存在本机浏览器里，不会上传。身份证号等敏感信息未加密，请勿把导出的文件发给别人。</p>
+    </aside>
+    <main>
+      <div class="savebar">
+        <span id="dirty"></span>
+        <button id="save" class="primary">保存修改</button>
+      </div>
+      <div id="editor"></div>
+    </main>
+  </div>
+  <div id="toast" hidden></div>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

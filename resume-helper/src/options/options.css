@@ -1,0 +1,38 @@
+* { box-sizing: border-box; }
+body { margin: 0; font: 14px/1.5 "Microsoft YaHei", "PingFang SC", system-ui, sans-serif; color: #1f2328; background: #f6f8fa; }
+.layout { display: grid; grid-template-columns: 300px 1fr; min-height: 100vh; }
+aside { background: #fff; border-right: 1px solid #d0d7de; padding: 16px; position: sticky; top: 0; height: 100vh; overflow: auto; }
+h1 { font-size: 18px; margin: 0 0 12px; }
+h2 { font-size: 14px; margin: 18px 0 8px; color: #57606a; }
+h3 { font-size: 15px; margin: 0; }
+button { font: inherit; padding: 5px 12px; border: 1px solid #d0d7de; border-radius: 6px; background: #f6f8fa; cursor: pointer; color: inherit; }
+button:hover { background: #eef1f4; }
+button.primary { background: #1f6feb; border-color: #1f6feb; color: #fff; }
+button.danger { color: #cf222e; }
+button.small { padding: 2px 8px; font-size: 12px; }
+.btns { display: flex; flex-direction: column; gap: 6px; }
+.hint { color: #57606a; font-size: 12px; margin-top: 16px; }
+.version { border: 1px solid #d0d7de; border-radius: 8px; padding: 8px 10px; margin-bottom: 6px; cursor: pointer; }
+.version.editing { border-color: #1f6feb; background: #ddf4ff; }
+.version .name { font-weight: 600; }
+.version .badge { font-size: 12px; color: #fff; background: #2da44e; border-radius: 4px; padding: 0 6px; margin-left: 6px; }
+.version .note { font-size: 12px; color: #57606a; }
+.version .row { display: flex; gap: 6px; margin-top: 6px; }
+main { padding: 0 24px 60px; }
+.savebar { position: sticky; top: 0; z-index: 3; display: flex; justify-content: flex-end; align-items: center; gap: 12px; padding: 12px 0; background: #f6f8fa; border-bottom: 1px solid #d0d7de; margin-bottom: 16px; }
+#dirty { color: #9a6700; }
+.card { background: #fff; border: 1px solid #d0d7de; border-radius: 8px; padding: 14px 16px; margin-bottom: 14px; }
+.card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; }
+.card-head .desc { color: #57606a; font-size: 12px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px 14px; }
+.field { display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: #57606a; }
+.field.wide { grid-column: 1 / -1; }
+.field input, .field textarea { font: 14px/1.5 inherit; font-family: inherit; color: #1f2328; padding: 5px 8px; border: 1px solid #d0d7de; border-radius: 6px; }
+.field textarea { min-height: 84px; resize: vertical; }
+.record { border: 1px dashed #d0d7de; border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; }
+.record-head { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
+.record-head .t { flex: 1; font-weight: 600; }
+#importBox { margin-top: 10px; border: 1px solid #d0d7de; border-radius: 8px; padding: 10px; background: #fff8c5; font-size: 13px; }
+#importBox select { width: 100%; margin: 6px 0; font: inherit; }
+#toast { position: fixed; right: 20px; bottom: 20px; background: #1f2328; color: #fff; padding: 10px 16px; border-radius: 6px; }
+#toast.error { background: #a40e26; }
