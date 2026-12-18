@@ -15,4 +15,4 @@
 | [行测算分](xingce-score/) | 拍下纸质行测答题卡交给 Claude 识别，脚本按卷型计分，生成正确率、用时、趋势和错题的统计页。 | 已整理 |
 | [文件互传项目](file-transfer/) | 待补充 | 整理中 |
 | [Claude 和 agy 工作流](claude-agy-workflow/) | Claude 和 agy 互为策划 / 执行的协作流程，包括用到的 skill。 | 整理中 |
-| [网络分流](network-split/) | 待补充 | 整理中 |
+| [网络分流](network-split/) | 在 Windows 上用 Clash Verge Rev 按软件和网站分流，重点应用走固定出口的专用入口，防火墙禁止绕过代理，启动前自检；附配置模板和脚本，可交给 AI 照着部署。 | 已整理 |
