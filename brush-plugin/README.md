@@ -1,6 +1,6 @@
 # 画笔插件
 
-> 状态：已整理　·　介绍页：[Cyj's World · 想法](https://cyjnet.top/ideas/)
+> 状态：已整理　·　介绍页：[Cyj's World · 想法 · 画笔插件](https://cyjnet.top/ideas/brush-plugin/)
 
 在网页上做题、看资料时，想直接在页面上圈重点、打草稿，用这个插件。
 
