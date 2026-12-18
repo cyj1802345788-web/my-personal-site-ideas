@@ -1,0 +1,103 @@
+{
+  "app_name": "网络分流面板",
+  "instance_name": "netpanel",
+  "clash_dir": "",
+  "active_profile": "",
+  "mihomo_exe": "",
+  "edge_exe": "",
+  "ports": {
+    "mixed": 7897,
+    "fixed": 7890
+  },
+  "lines": [
+    {
+      "id": "direct",
+      "name": "直连",
+      "display_name": "国内直连",
+      "role": "direct",
+      "color": "#ECFDF3",
+      "badge_text": "#15803D",
+      "groups": ["DIRECT", "CN-Smart"],
+      "default_group": "DIRECT",
+      "selectable": false
+    },
+    {
+      "id": "default",
+      "name": "默认线路",
+      "display_name": "默认线路",
+      "role": "subscription",
+      "color": "#EFF6FF",
+      "badge_text": "#1D4ED8",
+      "groups": ["Default", "Store-JP"],
+      "default_group": "Default",
+      "provider": "Sub",
+      "selectable": true,
+      "auto_choices": [
+        {"group": "Store-JP", "label": "日本（自动）"},
+        {"group": "Default", "label": "自动（不指定）"}
+      ]
+    },
+    {
+      "id": "fixed",
+      "name": "固定线路",
+      "display_name": "固定线路",
+      "role": "fixed",
+      "color": "#FFF7ED",
+      "badge_text": "#C2410C",
+      "groups": ["Fixed"],
+      "default_group": "Fixed",
+      "expected_node": "Fixed-Node",
+      "selectable": false
+    }
+  ],
+  "group_labels": {
+    "DIRECT": "国内直连（固定）",
+    "CN-Smart": "国内直连（自动）",
+    "Default": "默认线路（自动）",
+    "Store-JP": "默认线路·日本",
+    "Fixed": "固定线路",
+    "REJECT": "拒绝"
+  },
+  "locked": {
+    "label": "重点应用",
+    "keywords": ["locked-app", "example-locked.com"],
+    "processes": ["locked-app.exe"],
+    "process_samples": [
+      "locked-app.exe",
+      "C:\\Program Files\\LockedApp\\locked-app.exe"
+    ],
+    "domains": ["example-locked.com"],
+    "required_group": "Fixed",
+    "ports": [7890],
+    "probes": [
+      {"process": "locked-app.exe", "host": "example-locked.com", "port": "mixed", "group": "Fixed"},
+      {"process": "probe.exe", "host": "example-locked.com", "port": "mixed", "group": "Fixed"},
+      {"process": "probe.exe", "host": "example-locked.com", "port": "fixed", "group": "Fixed"}
+    ]
+  },
+  "diagnose": {
+    "direct_sites": [
+      {"label": "百度", "host": "www.baidu.com"},
+      {"label": "腾讯", "host": "www.qq.com"},
+      {"label": "B 站", "host": "www.bilibili.com"}
+    ],
+    "delay_url": "https://www.gstatic.com/generate_204",
+    "exit_check": {
+      "enabled": true,
+      "url": "https://www.cloudflare.com/cdn-cgi/trace",
+      "fixed_port": 7890,
+      "default_port": 7897,
+      "expected_exit_file": ""
+    },
+    "relay_check": {
+      "enabled": false,
+      "label": "中转节点",
+      "upstream_label": "固定出口",
+      "ssh_exe": "C:\\Windows\\System32\\OpenSSH\\ssh.exe",
+      "ssh_config": "",
+      "ssh_host": "",
+      "remote_config_path": "/usr/local/x-ui/bin/config.json"
+    }
+  },
+  "log_file": ""
+}

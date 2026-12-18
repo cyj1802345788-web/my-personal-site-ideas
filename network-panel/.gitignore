@@ -1,0 +1,12 @@
+# Python 缓存
+__pycache__/
+*.pyc
+*.pyo
+
+# 改动前的备份
+*.bak*
+
+# 本机配置和运行时数据（含本机节点名、路径、出口文件、程序使用记录）
+netpanel_config.json
+local_settings.json
+data/
