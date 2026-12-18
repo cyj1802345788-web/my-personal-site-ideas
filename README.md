@@ -12,7 +12,7 @@
 | [MIDAS MGT 建模流程](midas-mgt/) | 待补充 | 整理中 |
 | [画笔插件](brush-plugin/) | 基于开源插件 Drawly 1.0.4 修改的浏览器画笔插件：点一下图标就能在网页上画，默认红色细笔。 | 已整理 |
 | [备忘录](memo/) | 待补充 | 整理中 |
-| [行测算分](xingce-score/) | 待补充 | 整理中 |
+| [行测算分](xingce-score/) | 拍下纸质行测答题卡交给 Claude 识别，脚本按卷型计分，生成正确率、用时、趋势和错题的统计页。 | 已整理 |
 | [文件互传项目](file-transfer/) | 待补充 | 整理中 |
 | [Claude 和 agy 工作流](claude-agy-workflow/) | Claude 和 agy 互为策划 / 执行的协作流程，包括用到的 skill。 | 整理中 |
 | [网络分流](network-split/) | 待补充 | 整理中 |

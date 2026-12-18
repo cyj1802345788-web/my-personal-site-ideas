@@ -1,0 +1,153 @@
+{
+  "_说明": "题型模板。score 为单题参考分（市面通用估分口径，非官方）。按答案题量自动匹配 count；同题量有多个模板时需人工指定。subsections 只统计正确率，不参与算分。baselines 为各分数档每个模块需要做对的题数，档位名称沿用来源资料的估分口径，与本项目算分口径不一定一致。time_targets 为各部分目标用时（分钟），sections 列出该部分包含的模块，没列到的模块不计时。exam_minutes 为考试时长（分钟），作为整卷用时（做题+涂卡）的目标。",
+  "papers": [
+    {
+      "id": "guokao_fushengji",
+      "name": "国考副省级",
+      "count": 135,
+      "nominal_full": 100,
+      "exam_minutes": 120,
+      "sections": [
+        {"name": "政治理论", "start": 1, "end": 20, "score": 0.7},
+        {"name": "常识判断", "start": 21, "end": 35, "score": 0.6},
+        {"name": "言语理解与表达", "start": 36, "end": 65, "score": 0.8},
+        {"name": "数量关系", "start": 66, "end": 80, "score": 0.7},
+        {"name": "判断推理", "start": 81, "end": 115, "score": 0.7},
+        {"name": "资料分析", "start": 116, "end": 135, "score": 0.9}
+      ],
+      "subsections": [
+        {"parent": "言语理解与表达", "name": "表达", "start": 36, "end": 50},
+        {"parent": "言语理解与表达", "name": "理解", "start": 51, "end": 65},
+        {"parent": "判断推理", "name": "图形推理", "start": 81, "end": 90},
+        {"parent": "判断推理", "name": "定义判断", "start": 91, "end": 100},
+        {"parent": "判断推理", "name": "类比推理", "start": 101, "end": 105},
+        {"parent": "判断推理", "name": "逻辑判断", "start": 106, "end": 115},
+        {"parent": "资料分析", "name": "第一篇", "start": 116, "end": 120},
+        {"parent": "资料分析", "name": "第二篇", "start": 121, "end": 125},
+        {"parent": "资料分析", "name": "第三篇", "start": 126, "end": 130},
+        {"parent": "资料分析", "name": "第四篇", "start": 131, "end": 135}
+      ],
+      "baselines_source": "“行测达到65/70/75分以上的强度”图（75分档缺页）；70分档原文合计写90题，按各模块相加为92题",
+      "baselines": [
+        {"name": "65分档", "sections": {"政治理论": 10, "常识判断": 5, "言语理解与表达": 24, "数量关系": 3, "判断推理": 28, "资料分析": 15}},
+        {"name": "70分档", "sections": {"政治理论": 12, "常识判断": 5, "言语理解与表达": 27, "数量关系": 5, "判断推理": 28, "资料分析": 15}}
+      ]
+    },
+    {
+      "id": "guokao_dishi",
+      "name": "国考地市级/行政执法",
+      "count": 130,
+      "nominal_full": 100,
+      "exam_minutes": 120,
+      "sections": [
+        {"name": "政治理论", "start": 1, "end": 20, "score": 0.7},
+        {"name": "常识判断", "start": 21, "end": 35, "score": 0.6},
+        {"name": "言语理解与表达", "start": 36, "end": 65, "score": 0.8},
+        {"name": "数量关系", "start": 66, "end": 75, "score": 0.7},
+        {"name": "判断推理", "start": 76, "end": 110, "score": 0.7},
+        {"name": "资料分析", "start": 111, "end": 130, "score": 0.9}
+      ],
+      "subsections": [
+        {"parent": "言语理解与表达", "name": "表达", "start": 36, "end": 50},
+        {"parent": "言语理解与表达", "name": "理解", "start": 51, "end": 65},
+        {"parent": "判断推理", "name": "图形推理", "start": 76, "end": 85},
+        {"parent": "判断推理", "name": "定义判断", "start": 86, "end": 95},
+        {"parent": "判断推理", "name": "类比推理", "start": 96, "end": 100},
+        {"parent": "判断推理", "name": "逻辑判断", "start": 101, "end": 110},
+        {"parent": "资料分析", "name": "第一篇", "start": 111, "end": 115},
+        {"parent": "资料分析", "name": "第二篇", "start": 116, "end": 120},
+        {"parent": "资料分析", "name": "第三篇", "start": 121, "end": 125},
+        {"parent": "资料分析", "name": "第四篇", "start": 126, "end": 130}
+      ],
+      "time_targets": [
+        {"name": "政治理论+常识", "sections": ["政治理论", "常识判断"], "target": 17},
+        {"name": "言语理解与表达", "sections": ["言语理解与表达"], "target": 28},
+        {"name": "判断推理", "sections": ["判断推理"], "target": 30},
+        {"name": "资料分析", "sections": ["资料分析"], "target": 27}
+      ],
+      "baselines_source": "“行测65分/70分/75分需要的强度”表",
+      "baselines": [
+        {"name": "65分档", "sections": {"政治理论": 8, "常识判断": 7, "言语理解与表达": 23, "数量关系": 3, "判断推理": 26, "资料分析": 16}},
+        {"name": "70分档", "sections": {"政治理论": 10, "常识判断": 7, "言语理解与表达": 24, "数量关系": 4, "判断推理": 28, "资料分析": 16}},
+        {"name": "75分档", "sections": {"政治理论": 14, "常识判断": 8, "言语理解与表达": 26, "数量关系": 4, "判断推理": 30, "资料分析": 17}}
+      ]
+    },
+    {
+      "id": "guokao_dishi_2020old",
+      "name": "国考地市级（2020前旧题型）",
+      "count": 130,
+      "nominal_full": 100,
+      "exam_minutes": 120,
+      "sections": [
+        {"name": "常识判断", "start": 1, "end": 20, "score": 0.6},
+        {"name": "言语理解与表达", "start": 21, "end": 60, "score": 0.8},
+        {"name": "数量关系", "start": 61, "end": 70, "score": 0.7},
+        {"name": "判断推理", "start": 71, "end": 110, "score": 0.7},
+        {"name": "资料分析", "start": 111, "end": 130, "score": 0.9}
+      ],
+      "subsections": [
+        {"parent": "言语理解与表达", "name": "逻辑填空", "start": 21, "end": 40},
+        {"parent": "言语理解与表达", "name": "片段阅读", "start": 41, "end": 60},
+        {"parent": "判断推理", "name": "图形推理", "start": 71, "end": 80},
+        {"parent": "判断推理", "name": "定义判断", "start": 81, "end": 90},
+        {"parent": "判断推理", "name": "类比推理", "start": 91, "end": 100},
+        {"parent": "判断推理", "name": "逻辑判断", "start": 101, "end": 110},
+        {"parent": "资料分析", "name": "第一篇", "start": 111, "end": 115},
+        {"parent": "资料分析", "name": "第二篇", "start": 116, "end": 120},
+        {"parent": "资料分析", "name": "第三篇", "start": 121, "end": 125},
+        {"parent": "资料分析", "name": "第四篇", "start": 126, "end": 130}
+      ],
+      "time_targets": [
+        {"name": "常识判断", "sections": ["常识判断"], "target": 10},
+        {"name": "言语理解与表达", "sections": ["言语理解与表达"], "target": 35},
+        {"name": "判断推理", "sections": ["判断推理"], "target": 35},
+        {"name": "资料分析", "sections": ["资料分析"], "target": 27}
+      ],
+      "baselines": []
+    },
+    {
+      "id": "shengkao_120",
+      "name": "省考联考",
+      "count": 120,
+      "nominal_full": 100,
+      "sections": [
+        {"name": "政治理论", "start": 1, "end": 10, "score": 0.7},
+        {"name": "常识判断", "start": 11, "end": 25, "score": 0.6},
+        {"name": "言语理解与表达", "start": 26, "end": 60, "score": 0.8},
+        {"name": "数量关系", "start": 61, "end": 70, "score": 0.9},
+        {"name": "判断推理", "start": 71, "end": 105, "score": 0.7},
+        {"name": "资料分析", "start": 106, "end": 120, "score": 0.9}
+      ],
+      "subsections": [
+        {"parent": "判断推理", "name": "图形推理", "start": 71, "end": 80},
+        {"parent": "判断推理", "name": "定义判断", "start": 81, "end": 90},
+        {"parent": "判断推理", "name": "类比推理", "start": 91, "end": 95},
+        {"parent": "判断推理", "name": "逻辑判断", "start": 96, "end": 105}
+      ],
+      "baselines": []
+    },
+    {
+      "id": "shiye_a",
+      "name": "事业单位A类",
+      "count": 100,
+      "nominal_full": 150,
+      "sections": [
+        {"name": "常识判断", "start": 1, "end": 20, "score": 1.0},
+        {"name": "言语理解与表达", "start": 21, "end": 45, "score": 1.5},
+        {"name": "数量关系", "start": 46, "end": 50, "score": 2.0},
+        {"name": "判断推理", "start": 51, "end": 85, "score": null},
+        {"name": "资料分析", "start": 86, "end": 100, "score": 2.2}
+      ],
+      "subsections": [
+        {"parent": "判断推理", "name": "图形推理", "start": 51, "end": 55, "score": 1.2},
+        {"parent": "判断推理", "name": "定义判断", "start": 56, "end": 65, "score": 1.4},
+        {"parent": "判断推理", "name": "类比推理", "start": 66, "end": 75, "score": 1.2},
+        {"parent": "判断推理", "name": "逻辑判断", "start": 76, "end": 85, "score": 1.8}
+      ],
+      "baselines_source": "“职测A类100分+各模块对应分数”表（该表按每题1.5分估算）",
+      "baselines": [
+        {"name": "100分+档", "sections": {"常识判断": 12, "言语理解与表达": 19, "数量关系": 3, "判断推理": 27, "资料分析": 12}}
+      ]
+    }
+  ]
+}
