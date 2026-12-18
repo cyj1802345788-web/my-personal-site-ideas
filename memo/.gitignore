@@ -1,0 +1,15 @@
+# Python 缓存
+__pycache__/
+*.pyc
+
+# 运行环境
+.venv/
+
+# 自己的数据和记录（待办、提醒、完成流水、错误记录）
+tasks.json
+tasks.*.json
+done.log
+error.log
+
+# 演示模式每次启动都会重新生成
+demo/
