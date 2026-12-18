@@ -16,6 +16,7 @@
 | 默认画笔 | 用原版自己的默认值，想要红色细笔得自己选 | 每次打开都恢复成：鲜红色 `#FF3B30`、平滑画笔、2px 细线、工具栏竖着停靠 |
 | 中途换颜色、粗细 | 可以 | 可以（下次打开又回到默认的红笔） |
 | 插件名称 | Drawly | Drawly - 固定画笔版 |
+| 图标 | 红色圆底白铅笔 | 白底红圈红铅笔，方便和原版区分 |
 | 权限 | storage、activeTab、scripting、tabs，所有网址 | 和原版一样，没有加新权限 |
 
 快捷键沿用原版：
@@ -58,7 +59,7 @@ brush-plugin/
    ├─ content.js           # 画笔本体：在网页上画画的全部功能，改了默认画笔设置
    ├─ content.css          # 画笔工具栏的样式
    ├─ popup/               # 原版的弹出窗口（这个版本已不再弹出，文件保留未删）
-   ├─ icons/               # 插件图标（原版图标）
+   ├─ icons/               # 插件图标（在原版图标基础上改的红圈版；icon-*.png 已替换，variants/ 是原版留下的备用图，没有用到）
    └─ _locales/            # 多语言文字
 ```
 
@@ -77,5 +78,5 @@ brush-plugin/
 
 ## 四、来源
 
-- 本项目在 [Drawly](https://microsoftedge.microsoft.com/addons/detail/aaoifahchcnhbamanahpagjoeadjpcni) 1.0.4 的基础上修改。画画的功能、界面和图标都来自原插件，版权归原作者所有。
+- 本项目在 [Drawly](https://microsoftedge.microsoft.com/addons/detail/aaoifahchcnhbamanahpagjoeadjpcni) 1.0.4 的基础上修改。画画的功能和界面都来自原插件，版权归原作者所有；插件图标在原版图标的基础上重新画过。
 - 原版的问题反馈和支持方式保留在 `popup/popup.html` 里，未作改动。
